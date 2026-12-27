@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
 import { FaLinkedin } from "react-icons/fa";
@@ -5,14 +6,24 @@ import { FaGithub } from "react-icons/fa";
 import emailjs from '@emailjs/browser' 
 
 function Contact(){
-    const sentEmail = (e) => {
+    const [status, setStatus] = useState('idle');
+    const isSending = status === 'sending';
+
+    const sendEmail = async (e) => {
         e.preventDefault();
-        alert("Email Sent");
+        if (isSending) return;
 
-        emailjs.sendForm('service_t8aoi7x', 'template_8hm7fjv', e.target, 'LKz3fqE9oYlqBSyKn')
+        const form = e.currentTarget;
+        setStatus('sending');
 
-        document.getElementById('form').reset();
-        e.target.reset();
+        try {
+            await emailjs.sendForm('service_t8aoi7x', 'template_8hm7fjv', form, 'LKz3fqE9oYlqBSyKn');
+            form.reset();
+            setStatus('sent');
+        } catch (error) {
+            console.error('Contact form failed to send', error);
+            setStatus('failed');
+        }
     }
 
     return(
@@ -31,11 +42,19 @@ function Contact(){
             </div>
             <div className="Left">
                 <p>Email:</p>
-                <form className="form" onSubmit={sentEmail} id="form">
-                    <input type="text" placeholder="Your name" name="name" className="input" required/>
-                    <input type="email" placeholder="Your email" className="input" name="email" required/>
-                    <textarea placeholder="Message" className="textarea"  name="message" required></textarea>
-                    <button type="submit" className="submit-btn">Send</button>
+                <form className="form" onSubmit={sendEmail}>
+                    <input type="text" placeholder="Your name" name="name" className="input" readOnly={isSending} required/>
+                    <input type="email" placeholder="Your email" className="input" name="email" readOnly={isSending} required/>
+                    <textarea placeholder="Message" className="textarea"  name="message" readOnly={isSending} required></textarea>
+                    <button type="submit" className="submit-btn" disabled={isSending}>{isSending ? 'Sending...' : 'Send'}</button>
+                    <div className="form-status" aria-live="polite">
+                        {status === 'sent' && (
+                            <span className="form-success">Your message was sent. Thank you!</span>
+                        )}
+                        {status === 'failed' && (
+                            <span className="form-error">Your message was not sent. Your text is still here, so please try again, or reach me on LinkedIn.</span>
+                        )}
+                    </div>
                 </form>
             </div>
         </div>
