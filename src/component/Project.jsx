@@ -1,7 +1,6 @@
 import Header from "./Header";
 import Footer from "./Footer";
 import { FaGithub } from "react-icons/fa";
-import pic1 from '../assets/project 1.png';
 import pic2 from '../assets/project 2.png';
 import pic3 from '../assets/project 3.png';
 import pic4 from '../assets/project 4.png';
@@ -17,7 +16,6 @@ function Project() {
             id: 1,
             title: "Mira",
             image: miraPic,
-            link: "https://www.mirahub.me/",
             github: "https://github.com/MohamedImran7868/Mira",
             description: "Final-year project: a web chatbot where students can talk about how they feel. It detects the emotion in each message and replies with a LLaMA language model.",
             tags: ["React","Supabase","Flask","PostgreSQL","AI Chatbot"],
@@ -32,21 +30,6 @@ function Project() {
         },
         {
             id: 2,
-            title: "FYPWise",
-            image: pic1,
-            link: "https://imran7868.ct.ws/FYPWise-web/",
-            github: "https://github.com/FYPWise/FYPWise-web",
-            description: "A group project managing students' FYP through a website.",
-            tags: ["HTML/CSS","JavaScript","MySQL","InfinityFree","MVC built pattern","Web App"],
-            details: {
-                inputs: [
-                    "Student: 1211101935 (123)",
-                    "Lecturer: L001 (123)"
-                ]
-            }
-        },
-        {
-            id: 3,
             title: "PokeDex",
             image: pokedexPic,
             github: "https://github.com/MohamedImran7868/PokeDex",
@@ -62,7 +45,7 @@ function Project() {
             }
         },
         {
-            id: 4,
+            id: 3,
             title: "Person Management",
             image: personPic,
             github: "https://github.com/MohamedImran7868/person-management",
@@ -72,7 +55,7 @@ function Project() {
             details: {}
         },
         {
-            id: 5,
+            id: 4,
             title: "Notes",
             image: pic2,
             github: "https://github.com/MohamedImran7868/Notes",
@@ -89,20 +72,18 @@ function Project() {
             }
         },
         {
-            id: 6,
+            id: 5,
             title: "Quote Machine",
             image: pic3,
-            link: "https://imran7868.playcode.io/",
             github: "https://github.com/MohamedImran7868/Quote-Machine",
             description: "Generates quotes and allows retweeting via Twitter button.",
             tags: ["React","Web App"],
             details: {}
         },
         {
-            id: 7,
+            id: 6,
             title: "Pokemon Stat Search",
             image: pic4,
-            link: "https://imran-pokemon-fetch-api.tiiny.site/",
             github: "https://github.com/MohamedImran7868/Pokemon",
             description: "Retrieves and displays attributes of Pokémon by name or ID.",
             tags: ["HTML/CSS","JavaScript", "API Integration"],
@@ -114,10 +95,9 @@ function Project() {
             }
         },
         {
-            id: 8,
+            id: 7,
             title: "Cash Register",
             image: pic5,
-            link: "https://determined-coyote.static.domains/",
             github: "https://github.com/MohamedImran7868/Cash-Register",
             description: "Calculates change based on user input.",
             tags: ["HTML/CSS","JavaScript"],
