@@ -12,7 +12,8 @@ type StageOptions = {
   onFail: () => void;
 };
 
-export const NARROW = 820;
+/** The same rule as the phone layout in the styles. */
+const isNarrow = () => window.innerWidth <= 820 || window.innerWidth <= window.innerHeight;
 const OPENED_KEY = 'room-opened';
 
 /** Sharpness steps for slower devices. On the last one the camera also stops gliding. */
@@ -85,7 +86,7 @@ export const startStage = (canvas: HTMLCanvasElement, { calm, look, events, onRe
         held.dragX = MathUtils.damp(held.dragX, 0, 1.8, dt);
         held.dragY = MathUtils.damp(held.dragY, 0, 1.8, dt);
       }
-      room.update({ at: readStage(), dt, clock: now / 1000, look: held, narrow: window.innerWidth <= NARROW, cut: isCut() });
+      room.update({ at: readStage(), dt, clock: now / 1000, look: held, narrow: isNarrow(), cut: isCut() });
       renderer.render(room.scene, room.camera);
       request = requestAnimationFrame(draw);
     };
