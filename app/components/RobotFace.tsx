@@ -1,5 +1,5 @@
 export const RobotFace = ({ size = 40 }: { size?: number }) => (
-  <svg className="icon" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+  <svg className="icon" style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }} viewBox="0 0 48 48" aria-hidden="true">
     <path d="M24 12V6" stroke="#2A3A66" strokeWidth={2.5} />
     <circle cx={24} cy={5} r={3.5} fill="#FFC933" />
     <rect x={5} y={12} width={38} height={31} rx={11} fill="#fff" stroke="#9DB7DC" strokeWidth={1.5} />

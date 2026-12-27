@@ -55,7 +55,7 @@
   z-index: 5;
   top: 0;
   left: 0;
-  padding: 7px 13px;
+  padding: 0.4375rem 0.8125rem;
   border-radius: 99px;
   background: var(--ink);
   color: var(--page);
@@ -74,7 +74,6 @@
 
 /* ---- places and their cards */
 .home {
-  --side: max(30px, calc(50vw - 610px));
   position: relative;
   z-index: 3;
   pointer-events: none;
@@ -86,8 +85,8 @@
 
 .place-text {
   position: sticky;
-  top: calc(50vh - 4px);
-  width: min(400px, 38vw);
+  top: calc(50vh - 0.25rem);
+  width: min(25rem, 42vw);
   margin-left: var(--side);
   transform: translateY(-50%);
   opacity: 0;
@@ -110,8 +109,8 @@
 .place-text.card,
 .panel {
   /* A soft edge shows that there is more to scroll. */
-  max-height: calc(100vh - 176px);
-  max-height: calc(100dvh - 176px);
+  max-height: calc(100vh - 11rem);
+  max-height: calc(100dvh - 11rem);
   overflow-y: auto;
   background:
     linear-gradient(var(--card) 40%, transparent) top / 100% 36px no-repeat local,
@@ -123,12 +122,12 @@
 
 .place-text > p:not(.note, .role),
 .panel > p {
-  margin-top: 8px;
+  margin-top: 0.5rem;
 }
 
 .place-text > .row,
 .panel > .row {
-  margin-top: 16px;
+  margin-top: 1rem;
 }
 
 /* Colour runs in behind each keyword when the card arrives, once per visit. */
@@ -143,11 +142,11 @@
 
 /* room */
 #room .place-text {
-  width: min(490px, 38vw);
+  width: min(30.625rem, 38vw);
 }
 
 #room .role {
-  margin-top: 18px;
+  margin-top: 1.125rem;
 }
 
 .hello-text {
@@ -156,7 +155,7 @@
 }
 
 #room .row {
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }
 
 /* projects */
@@ -164,7 +163,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .card-top .note {
@@ -189,7 +188,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-top: 14px;
+  margin-top: 0.875rem;
 }
 
 .case[data-now],
@@ -199,7 +198,7 @@
 }
 
 .case p:not(.note) {
-  margin-top: 6px;
+  margin-top: 0.375rem;
 }
 
 .case .button {
@@ -207,15 +206,15 @@
 }
 
 .case p:not(.note) + .button {
-  translate: 0 14px;
+  translate: 0 0.875rem;
 }
 
 .case-buttons {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 0.5rem;
   width: max-content;
-  margin: -32px 0 0 auto;
+  margin: -2rem 0 0 auto;
   position: relative;
 }
 
@@ -231,22 +230,22 @@
 }
 
 #work h3 {
-  margin-top: 12px;
+  margin-top: 0.75rem;
   font-size: 1.25rem;
 }
 
 #work .job-text {
-  margin-top: 4px;
+  margin-top: 0.25rem;
   font-size: 1.0625rem;
   line-height: 1.42;
 }
 
 .place-text .facts {
-  margin-top: 14px;
+  margin-top: 0.875rem;
 }
 
 #work .button {
-  margin-top: 16px;
+  margin-top: 1rem;
 }
 
 /* skills */
@@ -254,13 +253,13 @@
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 
 .chip {
-  min-height: 44px;
-  padding: 0 14px;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
   border: 1.5px solid var(--line);
   border-radius: 99px;
   background: transparent;
@@ -281,33 +280,33 @@
 }
 
 .proofs {
-  margin-top: 16px;
+  margin-top: 1rem;
 }
 
 .proof p {
-  margin-top: 6px;
+  margin-top: 0.375rem;
 }
 
 /* off work */
 #off .button.wide {
-  margin-top: 8px;
+  margin-top: 0.5rem;
 }
 
 .games .button {
-  padding: 0 15px;
+  padding: 0 0.9375rem;
   font-size: 0.9375rem;
 }
 
 /* contact */
 .contact-form {
   display: grid;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
 }
 
 .contact-form label {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 0.25rem;
   font-size: 0.9375rem;
   font-weight: 600;
 }
@@ -315,8 +314,8 @@
 .field {
   display: block;
   width: 100%;
-  min-height: 46px;
-  padding: 10px 13px;
+  min-height: 2.875rem;
+  padding: 0.625rem 0.8125rem;
   border: 1.5px solid var(--line);
   border-radius: 12px;
   background: var(--page);
@@ -328,7 +327,7 @@
 }
 
 textarea.field {
-  max-height: 160px;
+  max-height: 10rem;
   resize: none;
   field-sizing: content;
 }
@@ -345,7 +344,7 @@ textarea.field {
 .problem {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: 0.375rem;
   color: var(--error);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -353,20 +352,20 @@ textarea.field {
 }
 
 .field-error {
-  margin-top: 5px;
+  margin-top: 0.3125rem;
 }
 
 .contact-links {
   display: flex;
   justify-content: space-between;
-  margin-top: 8px;
+  margin-top: 0.5rem;
 }
 
 .contact-links a {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  min-height: 44px;
+  gap: 0.3125rem;
+  min-height: 2.75rem;
   color: var(--main);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -376,15 +375,15 @@ textarea.field {
 .sent-top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .big-tick {
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   background: var(--main);
   color: var(--on-main);
@@ -406,8 +405,8 @@ textarea.field {
   position: fixed;
   z-index: 4;
   top: 50%;
-  left: max(30px, calc(50vw - 610px));
-  width: min(400px, 38vw);
+  left: var(--side);
+  width: min(25rem, 42vw);
   translate: 0 -50%;
   animation: panel-in 250ms var(--ease);
 }
@@ -415,15 +414,15 @@ textarea.field {
 @keyframes panel-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(0.5rem);
   }
 }
 
 .guide-hello {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
 .guide-hello p {
@@ -433,8 +432,8 @@ textarea.field {
 
 .questions {
   display: grid;
-  gap: 8px;
-  margin-top: 14px;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
 }
 
 .questions li {
@@ -457,10 +456,10 @@ textarea.field {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   width: 100%;
-  min-height: 46px;
-  padding: 6px 16px;
+  min-height: 2.875rem;
+  padding: 0.375rem 1rem;
   font-size: 1rem;
   text-align: left;
   white-space: normal;
@@ -474,17 +473,17 @@ textarea.field {
 .answer-spot {
   position: fixed;
   z-index: 5;
-  top: 88px;
-  left: calc(max(30px, 50vw - 610px) + min(400px, 38vw) + 16px);
-  width: 340px;
+  top: 5.5rem;
+  left: calc(var(--side) + min(25rem, 42vw) + 1rem);
+  width: 21.25rem;
   pointer-events: none;
 }
 
 .answer {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
-  padding: 12px 8px 4px 14px;
+  gap: 0.6875rem;
+  padding: 0.75rem 0.5rem 0.25rem 0.875rem;
   box-shadow: 0 10px 30px rgb(19 38 79 / 0.16);
   font-size: 1rem;
   line-height: 1.4;
@@ -497,14 +496,14 @@ textarea.field {
 }
 
 .answer .close {
-  margin: -6px 0 0;
+  margin: -0.375rem 0 0;
 }
 
 .sides {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 14px;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
 }
 
 .sides .button {
@@ -516,20 +515,20 @@ textarea.field {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 6px 12px;
-  margin-top: 14px;
+  gap: 0.375rem 0.75rem;
+  margin-top: 0.875rem;
 }
 
 .marks {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .mark {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 1.875rem;
+  height: 1.875rem;
   border: 2px solid var(--main);
   border-radius: 50%;
   color: var(--main);
@@ -545,18 +544,18 @@ textarea.field {
 }
 
 .panel > .text-button {
-  margin: 4px 0 -12px;
+  margin: 0.25rem 0 -0.75rem;
 }
 
 /* ---- the menu */
 .places-nav {
   position: fixed;
   z-index: 6;
-  bottom: max(18px, env(safe-area-inset-bottom));
+  bottom: max(1.125rem, env(safe-area-inset-bottom));
   left: 50%;
   display: flex;
-  max-width: calc(100vw - 16px);
-  padding: 4px;
+  max-width: calc(100vw - 1rem);
+  padding: 0.25rem;
   border-radius: 99px;
   background: var(--card);
   overflow-x: auto;
@@ -569,8 +568,8 @@ textarea.field {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 17px;
+  min-height: 2.75rem;
+  padding: 0 1.0625rem;
   border-radius: 99px;
   color: var(--ink);
   font-size: 1rem;
@@ -586,9 +585,9 @@ textarea.field {
 
 .nav-marker {
   position: absolute;
-  top: 4px;
+  top: 0.25rem;
   left: 0;
-  height: 44px;
+  height: 2.75rem;
   border-radius: 99px;
   background: var(--main);
   transition:
@@ -597,7 +596,7 @@ textarea.field {
     background-color var(--light);
 }
 
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
   .stage {
     --still-room: url('/still/tall-light-room.webp');
     --still-projects: url('/still/tall-light-projects.webp');
@@ -624,9 +623,9 @@ textarea.field {
 
   .place-text {
     top: auto;
-    bottom: calc(66px + max(18px, env(safe-area-inset-bottom)));
+    bottom: calc(4.125rem + max(1.125rem, env(safe-area-inset-bottom)));
     width: auto;
-    margin: 0 12px;
+    margin: 0 0.75rem;
     transform: none;
   }
 
@@ -641,10 +640,10 @@ textarea.field {
   }
 
   #room .place-text {
-    top: 78px;
+    top: 4.875rem;
     bottom: auto;
     width: auto;
-    margin: 78px 20px 0;
+    margin: 4.875rem 1.25rem 0;
   }
 
   #room h1 {
@@ -652,7 +651,7 @@ textarea.field {
   }
 
   #room .role {
-    margin-top: 12px;
+    margin-top: 0.75rem;
   }
 
   .hello-text {
@@ -664,8 +663,8 @@ textarea.field {
   }
 
   #room .row {
-    gap: 8px;
-    margin-top: 14px;
+    gap: 0.5rem;
+    margin-top: 0.875rem;
   }
 
   #work h2 {
@@ -686,9 +685,9 @@ textarea.field {
 
   .chips {
     flex-wrap: nowrap;
-    gap: 6px;
-    margin: 12px -20px 0;
-    padding: 0 20px 4px;
+    gap: 0.375rem;
+    margin: 0.75rem -1.25rem 0;
+    padding: 0 1.25rem 0.25rem;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -698,41 +697,41 @@ textarea.field {
   }
 
   .games.row {
-    gap: 6px;
+    gap: 0.375rem;
   }
 
   .games .button {
-    padding: 0 11px;
+    padding: 0 0.6875rem;
     font-size: 0.875rem;
   }
 
   .contact-form {
-    gap: 9px;
+    gap: 0.5625rem;
   }
 
   .panel {
     top: auto;
-    right: 12px;
-    bottom: calc(66px + max(18px, env(safe-area-inset-bottom)));
-    left: 12px;
+    right: 0.75rem;
+    bottom: calc(4.125rem + max(1.125rem, env(safe-area-inset-bottom)));
+    left: 0.75rem;
     width: auto;
     translate: none;
   }
 
   .answer-spot {
-    top: 74px;
-    right: 12px;
-    left: 12px;
+    top: 4.625rem;
+    right: 0.75rem;
+    left: 0.75rem;
     width: auto;
   }
 
   .places-nav a {
-    padding: 0 11px;
+    padding: 0 0.6875rem;
     font-size: 0.875rem;
   }
 
   :lang(ms) .places-nav a {
-    padding: 0 9px;
+    padding: 0 0.5625rem;
     font-size: 0.84375rem;
   }
 
@@ -745,7 +744,7 @@ textarea.field {
 @media (min-width: 821px) and (max-height: 560px) {
   .place-text.card,
   .panel {
-    max-height: calc(100dvh - 140px);
+    max-height: calc(100dvh - 8.75rem);
   }
 
   #room .place-text {
@@ -759,7 +758,7 @@ textarea.field {
 
   #room .role,
   #room .row {
-    margin-top: 8px;
+    margin-top: 0.5rem;
   }
 
   .hello-text {
@@ -770,8 +769,8 @@ textarea.field {
 /* A small, short phone: smaller words, so the room still shows below them. */
 @media (max-width: 820px) and (max-height: 640px) {
   #room .place-text {
-    top: 70px;
-    margin-top: 70px;
+    top: 4.375rem;
+    margin-top: 4.375rem;
   }
 
   #room h1 {
@@ -779,7 +778,7 @@ textarea.field {
   }
 
   #room .role {
-    margin-top: 6px;
+    margin-top: 0.375rem;
     font-size: 1rem;
   }
 
@@ -788,7 +787,7 @@ textarea.field {
   }
 
   #room .button {
-    padding: 0 14px;
+    padding: 0 0.875rem;
     font-size: 0.9375rem;
   }
 }

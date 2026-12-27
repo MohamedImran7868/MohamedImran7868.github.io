@@ -17,8 +17,7 @@ export type IconName = keyof typeof paths;
 export const Icon = ({ name, size = 20 }: { name: IconName; size?: number }) => (
   <svg
     className="icon"
-    width={size}
-    height={size}
+    style={{ width: `${size / 16}rem`, height: `${size / 16}rem` }}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"

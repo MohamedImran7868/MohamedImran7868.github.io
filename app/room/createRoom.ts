@@ -75,6 +75,9 @@ const loadModels = async () => {
   return { shell: shell.scene, part, day, night };
 };
 
+/** From this width to height upwards the whole room fits beside the card. */
+const FULL_ASPECT = 1.65;
+
 export const createRoom = async (renderer: THREE.WebGLRenderer, { calm, skipOpening, events }: RoomOptions) => {
   const { shell, part, day, night } = await loadModels();
   const scene = new THREE.Scene();
@@ -460,7 +463,9 @@ export const createRoom = async (renderer: THREE.WebGLRenderer, { calm, skipOpen
     // On a desktop the room sits to the right of the card. On a phone it sits above it, or below the opening text.
     const { innerWidth: w, innerHeight: h } = window;
     camera.aspect = w / h;
-    camera.fov = narrow ? 34 : 27;
+    // A squarer window sees more height, so the room is never cut at the sides.
+    const squareness = narrow ? 1 : Math.max(1, FULL_ASPECT / camera.aspect);
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(narrow ? 34 : 27) / 2) * squareness));
     if (narrow) camera.setViewOffset(w, h, 0, h * lerp(-0.165, 0.17, near), w, h);
     else camera.setViewOffset(w, h, -w * 0.19, 0, w, h);
   };
