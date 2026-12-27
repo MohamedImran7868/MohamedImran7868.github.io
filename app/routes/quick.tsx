@@ -1,14 +1,14 @@
 import { Fragment } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Icon } from '~/components/Icon';
-import { OutLink } from '~/components/OutLink';
+import { ProfileLinks } from '~/components/ProfileLinks';
 import { ResumeLink } from '~/components/ResumeLink';
 import { Rich } from '~/components/Rich';
 import { projects } from '~/content/projects';
 import { Facts } from '~/home/Work';
 import { languageOf, useLanguage, wordsFor } from '~/lib/language';
 import { pageMeta } from '~/lib/meta';
-import { GITHUB_URL, LINKEDIN_URL } from '~/lib/site';
+import { EMAIL, MAILTO } from '~/lib/site';
 import type { Route } from './+types/quick';
 
 export const meta = ({ location }: Route.MetaArgs) => {
@@ -33,14 +33,12 @@ export default function Quick() {
           <p className="quick-line">
             <Rich text={quick.line} />
           </p>
+          <a href={MAILTO} className="quick-email">
+            {EMAIL}
+          </a>
         </div>
         <div className="row quick-links">
-          <OutLink href={GITHUB_URL} className="button quiet">
-            GitHub
-          </OutLink>
-          <OutLink href={LINKEDIN_URL} className="button quiet">
-            LinkedIn
-          </OutLink>
+          <ProfileLinks />
         </div>
       </div>
 
@@ -107,9 +105,10 @@ export default function Quick() {
 
       <div className="quick-actions">
         <ResumeLink className="button" />
-        <Link to={to('/#contact')} className="button">
-          {quick.message}
-        </Link>
+        <a href={MAILTO} className="button">
+          <Icon name="mail" />
+          {w.contact.emailMe}
+        </a>
       </div>
     </main>
   );

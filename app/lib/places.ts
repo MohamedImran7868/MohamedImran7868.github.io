@@ -1,5 +1,4 @@
 import { type Place, places } from '~/content/types';
-import { prefersCalm } from './motion';
 
 export const elementOf = (place: Place) => document.getElementById(place);
 
@@ -15,5 +14,5 @@ export const readStage = () =>
     return stage + Math.min(1, Math.max(0, (0.95 - top) / 0.75));
   }, 0);
 
-export const goTo = (place: Place, { smoothly = true } = {}) =>
-  elementOf(place)?.scrollIntoView({ behavior: smoothly && !prefersCalm() ? 'smooth' : 'instant' });
+/** Goes straight to a place. The page jumps and the camera flies there, without passing the places in between. */
+export const goTo = (place: Place) => elementOf(place)?.scrollIntoView({ behavior: 'instant' });

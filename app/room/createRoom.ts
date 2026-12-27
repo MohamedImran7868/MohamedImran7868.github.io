@@ -4,7 +4,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { projects } from '~/content/projects';
 import { skills } from '~/content/skills';
-import type { Lang, Side, ThingName, Words } from '~/content/types';
+import type { Lang, Side, Words } from '~/content/types';
 import { createArtwork, loadFonts } from './art/canvas';
 import { caseCover, football, jersey, ledGlow, posters, skillPanel, softSpot } from './art/decor';
 import { CODE_LENGTH, drawMonitor, drawPhone, drawTv, loadShots } from './art/screens';
@@ -12,12 +12,11 @@ import { createBall, GOAL, RADIUS } from './ball';
 import { type Focus, tallViews, viewAt, wideViews } from './cameras';
 import { createConfetti } from './confetti';
 import { createConsole } from './console';
+import { type Hit, isSameHit } from './hit';
 import { createPenalty, type PenaltyResult } from './penalty';
 
 const { damp, lerp, clamp, smoothstep } = THREE.MathUtils;
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-
-export type Hit = { name: ThingName } | { name: 'case' | 'skill'; index: number };
 
 /** -1 to 1 across the screen, with up as positive. */
 export type ScreenPoint = { x: number; y: number };
@@ -77,6 +76,10 @@ const loadModels = async () => {
 
 /** From this width to height upwards the whole room fits beside the card. */
 const FULL_ASPECT = 1.65;
+/** Moving this many places in one frame is a jump, not scrolling. */
+const JUMP = 0.4;
+/** Seconds a jump takes. */
+const FLIGHT = 0.8;
 
 export const createRoom = async (renderer: THREE.WebGLRenderer, { calm, skipOpening, events }: RoomOptions) => {
   const { shell, part, day, night } = await loadModels();
@@ -90,6 +93,7 @@ export const createRoom = async (renderer: THREE.WebGLRenderer, { calm, skipOpen
     skill: 0,
     focus: null as Focus | null,
     lastFocus: 'guide' as Focus,
+    hover: null as Hit | null,
     focusAmount: 0,
     stage: 0,
     isFirstFrame: true,
@@ -272,24 +276,25 @@ export const createRoom = async (renderer: THREE.WebGLRenderer, { calm, skipOpen
   });
 
   // ---- what can be touched. Invisible boxes give small things a fair target.
-  const targets: { mesh: THREE.Object3D; hit: Hit }[] = [];
+  type Target = { mesh: THREE.Object3D; hit: Hit; /** The thing that grows a little under the pointer. */ body?: THREE.Object3D; warmth: number };
+  const targets: Target[] = [];
   const touch = (hit: Hit, [w, h, d]: [number, number, number], at: THREE.Vector3, parent: THREE.Object3D = scene) => {
     const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ visible: false }));
     mesh.position.copy(at);
     parent.add(mesh);
-    targets.push({ mesh, hit });
+    targets.push({ mesh, hit, body: parent === scene ? undefined : parent, warmth: 0 });
   };
   touch({ name: 'lamp' }, [0.6, 2.2, 0.6], V(-0.52, 1.1, -2.42));
   touch({ name: 'tv' }, [1.9, 1.1, 0.1], V(0.95, 1.56, -2.7));
   touch({ name: 'monitor' }, [0.1, 0.8, 1.3], V(-2.95, 1.56, -0.7));
-  touch({ name: 'phone' }, [0.42, 0.2, 0.46], V(-0.02, 0.5, -0.95));
+  touch({ name: 'phone' }, [0.42, 0.2, 0.46], V(0, 0.03, 0), phone);
   touch({ name: 'ball' }, [0.46, 0.46, 0.46], V(0, 0, 0), ballMesh);
   touch({ name: 'dumbbell' }, [0.7, 0.42, 0.42], V(0, 0, 0), dumbbell);
   touch({ name: 'robot' }, [0.42, 0.62, 0.36], V(0, 0.25, 0), robot);
   touch({ name: 'pad' }, [0.4, 0.18, 0.3], V(0, 0.04, 0), pad);
   shoes.forEach(({ body }) => touch({ name: 'shoes' }, [0.52, 0.32, 0.3], V(0, 0.12, 0), body));
   cases.forEach(({ group }, index) => touch({ name: 'case', index }, [0.12, 0.3, 0.24], V(0, 0, 0), group));
-  panels.forEach(({ mesh }, index) => targets.push({ mesh, hit: { name: 'skill', index } }));
+  panels.forEach(({ mesh }, index) => targets.push({ mesh, hit: { name: 'skill', index }, warmth: 0 }));
 
   const ray = new THREE.Raycaster();
   const castFrom = ({ x, y }: ScreenPoint) => ray.setFromCamera(new THREE.Vector2(x, y), camera);
@@ -308,6 +313,15 @@ export const createRoom = async (renderer: THREE.WebGLRenderer, { calm, skipOpen
     return state[key];
   };
 
+  const warmthOf = (hit: Hit) => targets.find((target) => isSameHit(target.hit, hit))?.warmth ?? 0;
+  const updateHover = (dt: number) => {
+    for (const target of targets) {
+      const isOver = Number(state.hover !== null && isSameHit(target.hit, state.hover));
+      target.warmth = calm ? isOver : damp(target.warmth, isOver, 12, dt);
+      target.body?.scale.setScalar(1 + target.warmth * 0.12);
+    }
+  };
+
   const updateLight = (dt: number, clock: number) => {
     nightMix.value = calm ? Number(state.night) : damp(nightMix.value, Number(state.night), 5, dt);
     state.sinceStart += dt;
@@ -320,13 +334,14 @@ export const createRoom = async (renderer: THREE.WebGLRenderer, { calm, skipOpen
     sun.intensity = lerp(2.2, 0.5, dark) * lit;
     bulb.intensity = dark * 9 * lit;
     scene.environmentIntensity = lerp(0.6, 0.3, dark) * lit;
-    glow.material.opacity = dark * 0.8 * lit;
+    glow.material.opacity = (dark * 0.8 + warmthOf({ name: 'lamp' }) * 0.35) * lit;
     net.material.opacity = 0.62 * lit;
     for (const material of paper) material.color.setRGB(lerp(1, 0.84, dark) * lit, lerp(1, 0.84, dark) * lit, lerp(1, 0.88, dark) * lit);
     for (const screen of [tv, monitor, glass]) screen.material.color.setScalar(awake);
+    const screenWarmth = [warmthOf({ name: 'monitor' }), warmthOf({ name: 'tv' })];
     leds.forEach((material, i) => {
       material.color.setHSL(0.56 + Math.sin((calm ? 0 : clock * 0.35) + i * 1.7) * 0.06, 0.85, 0.6);
-      material.opacity = awake * lerp(lit < 1 ? 0.55 : 0.3, 0.55, dark);
+      material.opacity = awake * (lerp(lit < 1 ? 0.55 : 0.3, 0.55, dark) + (screenWarmth[i] ?? 0) * 0.35);
     });
   };
 
@@ -347,7 +362,7 @@ export const createRoom = async (renderer: THREE.WebGLRenderer, { calm, skipOpen
         lerp(DESK.y, height + drift, amount),
         DESK.z - side * amount,
       );
-      mesh.scale.setScalar(Math.max(0.001, amount * (1 + (calm ? 0 : panel.chosen * 0.32))));
+      mesh.scale.setScalar(Math.max(0.001, amount * (1 + (calm ? 0 : panel.chosen * 0.32) + warmthOf({ name: 'skill', index: i }) * 0.1)));
       mesh.quaternion.copy(camera.quaternion);
       mesh.renderOrder = isChosen ? 2 : 1;
       mesh.material.opacity = lerp(0.86, 1, panel.chosen);
@@ -440,9 +455,21 @@ export const createRoom = async (renderer: THREE.WebGLRenderer, { calm, skipOpen
 
   const from = V(0, 0, 0);
   const to = V(0, 1, 0);
+  // A menu jump flies the camera straight from where it is, instead of through every place on the way.
+  const pose = { from: V(0, 0, 0), to: V(0, 1, 0), near: 0 };
+  const flight = { from: V(0, 0, 0), to: V(0, 1, 0), near: 0, done: 1 };
+  let lastAt = 0;
   const updateCamera = ({ at, dt, look, narrow, cut }: Frame) => {
     const jumps = calm || cut || state.isFirstFrame;
     state.isFirstFrame = false;
+    if (!jumps && Math.abs(at - lastAt) > JUMP) {
+      flight.from.copy(pose.from);
+      flight.to.copy(pose.to);
+      flight.near = pose.near;
+      flight.done = 0;
+      state.stage = at;
+    }
+    lastAt = at;
     state.stage = jumps ? at : damp(state.stage, at, 4.2, dt);
     if (state.focus) state.lastFocus = state.focus;
     state.focusAmount = jumps ? Number(Boolean(state.focus)) : damp(state.focusAmount, Number(Boolean(state.focus)), 4.2, dt);
@@ -453,7 +480,19 @@ export const createRoom = async (renderer: THREE.WebGLRenderer, { calm, skipOpen
     from.lerp(focusView.from, state.focusAmount);
     to.lerp(focusView.to, state.focusAmount);
 
-    const near = Math.max(Math.min(1, state.stage), state.focusAmount);
+    let near = Math.max(Math.min(1, state.stage), state.focusAmount);
+    if (flight.done < 1) {
+      flight.done = jumps ? 1 : Math.min(1, flight.done + dt / FLIGHT);
+      const along = smoothstep(flight.done, 0, 1);
+      from.lerpVectors(flight.from, from, along);
+      to.lerpVectors(flight.to, to, along);
+      from.y += Math.sin(Math.PI * along) * 0.5;
+      near = lerp(flight.near, near, along);
+    }
+    pose.from.copy(from);
+    pose.to.copy(to);
+    pose.near = near;
+
     const turn = look.dragX * lerp(1, 0.6, near) + (calm ? 0 : look.x * lerp(0.07, 0.035, near));
     from.sub(to).applyAxisAngle(camera.up, -clamp(turn, -0.62, 0.62));
     from.y += clamp(look.dragY, -0.5, 0.5) * 3;
@@ -491,6 +530,9 @@ export const createRoom = async (renderer: THREE.WebGLRenderer, { calm, skipOpen
     },
     showSkill(index: number) {
       state.skill = index;
+    },
+    setHover(hit: Hit | null) {
+      state.hover = hit;
     },
     setFocus(focus: Focus | null) {
       state.focus = focus;
@@ -574,6 +616,7 @@ export const createRoom = async (renderer: THREE.WebGLRenderer, { calm, skipOpen
     update(frame: Frame) {
       const { dt, clock } = frame;
       updateCamera(frame);
+      updateHover(dt);
       updateLight(dt, clock);
       updateSkills(frame);
       updateBall(dt);

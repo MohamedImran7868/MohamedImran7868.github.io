@@ -5,7 +5,7 @@ import type { Words } from '~/content/types';
 import { useLanguage } from '~/lib/language';
 import { useCalm } from '~/lib/motion';
 import { useTheme } from '~/lib/theme';
-import type { Hit } from '~/room/createRoom';
+import type { Hit } from '~/room/hit';
 import { useRoom } from '~/state/RoomProvider';
 import { startStage } from './startStage';
 import { useTouch } from './useTouch';
