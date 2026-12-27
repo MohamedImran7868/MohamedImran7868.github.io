@@ -6,6 +6,9 @@
   --muted: #4a5e88;
   --main: #1f55d6;
   --on-main: #ffffff;
+  --main-hover: #1743b0;
+  --card-hover: #d9e7ff;
+  --tint: rgb(31 85 214 / 0.1);
   --highlight: #ffe17a;
   --line: #9db7dc;
   --error: #b3261e;
@@ -34,6 +37,9 @@
   --muted: #c4d4f6;
   --main: #ffd24d;
   --on-main: #13264f;
+  --main-hover: #ffe394;
+  --card-hover: #3157ad;
+  --tint: rgb(255 210 77 / 0.16);
   --highlight: #3e68cf;
   --line: #7f9bdb;
   --error: #ffb4a8;
@@ -146,6 +152,7 @@ h2:focus {
 
 .icon {
   flex: none;
+  transition: transform var(--tap) var(--ease);
 }
 
 .hidden-text {
@@ -200,9 +207,10 @@ h2:focus {
   text-decoration: none;
   transition:
     transform var(--tap) var(--ease),
-    background-color var(--light),
-    color var(--light),
-    border-color var(--light);
+    box-shadow var(--tap),
+    background-color var(--tap),
+    color var(--tap),
+    border-color var(--tap);
 }
 
 .button.quiet {
@@ -237,8 +245,71 @@ h2:focus {
   cursor: default;
 }
 
+/* ---- under the pointer. Touch screens skip all of this, so nothing stays lit after a tap. */
 @media (hover: hover) {
   .button:not([aria-disabled='true'], :disabled):hover {
+    background: var(--main-hover);
+    border-color: var(--main-hover);
+    box-shadow: 0 6px 16px rgb(19 38 79 / 0.24);
+    transform: translateY(-2px);
+  }
+
+  .button.quiet:not([aria-disabled='true'], :disabled):hover {
+    background: var(--main);
+    border-color: var(--main);
+    color: var(--on-main);
+  }
+
+  .button.bright:not([aria-disabled='true'], :disabled):hover {
+    background: var(--main);
+    border-color: var(--main);
+    color: var(--on-main);
+  }
+
+  .bar-name:hover,
+  .bar-button:hover,
+  .bar-languages a:not([aria-current]):hover,
+  .places-nav a:not([aria-current]):hover {
+    background: var(--card-hover);
+    color: var(--ink);
+  }
+
+  .chip:not([aria-pressed='true']):hover {
+    background: var(--tint);
+    border-color: var(--main);
+  }
+
+  .close:hover {
+    background: var(--tint);
+    color: var(--main);
+  }
+
+  .text-button:hover,
+  .back-link:hover,
+  .note a:hover,
+  .quick-email:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  /* Arrows lean the way they point. */
+  :is(a, button):hover > .icon-out {
+    transform: translate(2px, -2px);
+  }
+
+  :is(a, button):hover > .icon-next {
+    transform: translateX(4px);
+  }
+
+  :is(a, button):hover > :is(.icon-previous, .icon-back) {
+    transform: translateX(-4px);
+  }
+
+  :is(a, button):hover > .icon-lamp {
+    transform: rotate(-14deg);
+  }
+
+  :is(a, button):hover > :is(.icon-mail, .icon-home, .icon-quick) {
     transform: translateY(-2px);
   }
 }
@@ -323,8 +394,8 @@ h2:focus {
   color: var(--ink);
   text-decoration: none;
   transition:
-    background-color var(--light),
-    color var(--light);
+    background-color var(--tap),
+    color var(--tap);
 }
 
 .bar-name {
@@ -361,12 +432,14 @@ h2:focus {
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
+  transition:
+    background-color var(--tap),
+    color var(--tap);
 }
 
 .bar-languages a[aria-current] {
   background: var(--main);
   color: var(--on-main);
-  transition: background-color var(--light);
 }
 
 :root[data-theme='dark'] .only-light,

@@ -141,6 +141,11 @@
 }
 
 /* room */
+/* On a jump home the camera pulls back first, so the words don't land on a close-up. */
+#room[data-now] .place-text {
+  transition-delay: 300ms;
+}
+
 #room .place-text {
   width: min(30.625rem, 38vw);
 }
@@ -298,106 +303,58 @@
 }
 
 /* contact */
-.contact-form {
-  display: grid;
-  gap: 0.625rem;
-  margin-top: 0.75rem;
+#contact .button.wide {
+  margin-top: 1rem;
 }
 
-.contact-form label {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.field {
-  display: block;
-  width: 100%;
-  min-height: 2.875rem;
-  padding: 0.625rem 0.8125rem;
-  border: 1.5px solid var(--line);
-  border-radius: 12px;
-  background: var(--page);
-  color: var(--ink);
-  font: 1rem/1.4 var(--text);
-  transition:
-    border-color var(--quick),
-    background-color var(--light);
-}
-
-textarea.field {
-  max-height: 10rem;
-  resize: none;
-  field-sizing: content;
-}
-
-.field:focus {
-  border-color: var(--main);
-}
-
-.field[aria-invalid='true'] {
-  border-color: var(--error);
-}
-
-.field-error,
-.problem {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.375rem;
-  color: var(--error);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.field-error {
-  margin-top: 0.3125rem;
-}
-
-.contact-links {
+.address {
   display: flex;
   justify-content: space-between;
-  margin-top: 0.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.625rem;
+  padding: 0.125rem 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--page);
+  font-size: 1rem;
+  font-weight: 600;
 }
 
-.contact-links a {
+.address span {
+  min-width: 0;
+}
+
+.address .text-button {
+  flex: none;
+  gap: 0.375rem;
+}
+
+#contact .note {
+  margin-top: 0.625rem;
+}
+
+#contact .note a {
   display: inline-flex;
   align-items: center;
-  gap: 0.3125rem;
-  min-height: 2.75rem;
+  gap: 0.25rem;
   color: var(--main);
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
-.sent-top {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.big-tick {
+/* The pair shares one row and one width. */
+.contact-links {
   display: grid;
-  place-items: center;
-  flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  background: var(--main);
-  color: var(--on-main);
+  grid-template-columns: repeat(auto-fit, minmax(8.25rem, 1fr));
+  gap: 0.625rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1.5px solid var(--line);
 }
 
-.big-tick path {
-  stroke-dasharray: 30;
-  animation: draw 260ms 150ms ease-out backwards;
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 30;
-  }
+.contact-links .button {
+  padding: 0 0.75rem;
 }
 
 /* ---- the robot's questions, and the penalty game */
@@ -576,7 +533,9 @@ textarea.field {
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: color var(--move);
+  transition:
+    background-color var(--tap),
+    color var(--move);
 }
 
 .places-nav a[aria-current] {
@@ -703,10 +662,6 @@ textarea.field {
   .games .button {
     padding: 0 0.6875rem;
     font-size: 0.875rem;
-  }
-
-  .contact-form {
-    gap: 0.5625rem;
   }
 
   .panel {

@@ -1,7 +1,8 @@
 import { type RefObject, useEffect, useRef, useState } from 'react';
 import { goTo } from '~/lib/places';
 import { toggleTheme } from '~/lib/theme';
-import type { Hit, ScreenPoint } from '~/room/createRoom';
+import type { ScreenPoint } from '~/room/createRoom';
+import { type Hit, isSameHit } from '~/room/hit';
 import type { useRoom } from '~/state/RoomProvider';
 import type { Look } from './startStage';
 
@@ -17,8 +18,6 @@ const screenPoint = ({ clientX, clientY }: { clientX: number; clientY: number })
   x: (clientX / window.innerWidth) * 2 - 1,
   y: 1 - (clientY / window.innerHeight) * 2,
 });
-
-const isSame = (a: Hit, b: Hit) => a.name === b.name && ('index' in a ? 'index' in b && a.index === b.index : true);
 
 /** What happens when something in the room is tapped. */
 const play = (hit: Hit, state: RoomState) => {
@@ -95,9 +94,10 @@ export const useTouch = (canvas: RefObject<HTMLCanvasElement | null>, state: Roo
       }
       if (event.pointerType !== 'mouse') return;
       const hit = event.target === element ? pick(event) : null;
+      latest.current.room.current?.setHover(hit);
       element.style.cursor = hit ? 'pointer' : 'grab';
       const at = { x: Math.min(event.clientX + 16, window.innerWidth - TIP_WIDTH), y: event.clientY + 18 };
-      setTip((before) => (hit ? { hit: before && isSame(before.hit, hit) ? before.hit : hit, ...at } : null));
+      setTip((before) => (hit ? { hit: before && isSameHit(before.hit, hit) ? before.hit : hit, ...at } : null));
     };
 
     const flick = (event: PointerEvent) => {

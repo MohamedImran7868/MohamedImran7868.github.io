@@ -25,18 +25,14 @@ export type Words = {
   contact: {
     title: string;
     text: string;
-    name: string;
-    email: string;
-    message: string;
-    send: string;
-    sending: string;
-    retry: string;
-    errors: { name: string; email: string; message: string; failed: string; offline: string };
-    sentTitle: string;
-    sentText: string;
-    again: string;
+    emailMe: string;
+    copy: string;
+    copyLabel: string;
+    copied: string;
+    /** Asked before the link that opens Gmail. */
+    noApp: string;
+    gmail: string;
     resume: string;
-    trap: string;
   };
   guide: { title: string; hello: string; ask: Record<GuideQuestion, string>; answer: Record<GuideQuestion, string>; footballNoRoom: string; another: string; close: string };
   penalty: {
@@ -68,7 +64,6 @@ export type Words = {
     degree: string;
     school: string;
     languages: string;
-    message: string;
     company: string;
   };
   project: {

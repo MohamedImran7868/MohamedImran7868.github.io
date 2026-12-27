@@ -75,7 +75,7 @@ const useRoomState = () => {
   }, []);
 
   const startPenalty = useCallback(() => {
-    goTo('off', { smoothly: false });
+    goTo('off');
     startGame();
     setPanel('penalty');
   }, [startGame]);
