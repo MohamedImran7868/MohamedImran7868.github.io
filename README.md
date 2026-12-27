@@ -21,4 +21,4 @@ A responsive personal portfolio showcasing my projects, skills, and developer jo
 
 ## 🌐 Live Demo
 
-[View Portfolio](https://mohamedimran7868.github.io/imran-portfolio/#/)
+[View Portfolio](https://mohamedimran7868.github.io/#/)
