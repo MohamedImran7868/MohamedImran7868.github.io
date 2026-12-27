@@ -16,6 +16,7 @@
   --color-github: #1e293b;
   --color-project: white;
   --color-footer: #64748b;
+  --color-error: #b91c1c;
 
   --font-primary: sans-serif;
 }
@@ -31,6 +32,7 @@
   --color-linkedin: #3b82f6;
   --color-github: #f0f0f0;
   --color-project: #1e293b;
+  --color-error: #fca5a5;
 }
 
 html {
@@ -641,6 +643,24 @@ input::placeholder, textarea::placeholder{
 
 .submit-btn:hover {
   background: var(--color-button-hover);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.form-status {
+  min-height: 1.5rem;
+  text-align: center;
+}
+
+.form-success {
+  color: var(--color-h1);
+}
+
+.form-error {
+  color: var(--color-error);
 }
 
 @media (min-width: 768px) {

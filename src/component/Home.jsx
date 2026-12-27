@@ -22,7 +22,7 @@ function Home(){
                     <div className='inner-bottom'>
                         <div className='inner-bottom-left'>
                             <p className='work-title'>SOFTWARE DEVELOPER</p>
-                            <p className='location'>Form <span className='nation'>MY</span></p>
+                            <p className='location'>From <span className='nation'>MY</span></p>
                         </div>
                         <div className='inner-bottom-right'>
                             <a href="https://www.linkedin.com/in/mohamed-imran-9b618a2a7/" target="_blank" rel="noopener noreferrer"><FaLinkedin className="home-icon" size={50}/></a>
