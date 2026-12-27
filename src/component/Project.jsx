@@ -2,9 +2,6 @@ import Header from "./Header";
 import Footer from "./Footer";
 import { FaGithub } from "react-icons/fa";
 import pic2 from '../assets/project 2.png';
-import pic3 from '../assets/project 3.png';
-import pic4 from '../assets/project 4.png';
-import pic5 from '../assets/cr.gif';
 import miraPic from '../assets/mira.webp';
 import pokedexPic from '../assets/pokedex.webp';
 import personPic from '../assets/person-management.webp';
@@ -70,38 +67,6 @@ function Project() {
                     "Authentication - Requires Login or signup"
                 ]
             }
-        },
-        {
-            id: 5,
-            title: "Quote Machine",
-            image: pic3,
-            github: "https://github.com/MohamedImran7868/Quote-Machine",
-            description: "Generates quotes and allows retweeting via Twitter button.",
-            tags: ["React","Web App"],
-            details: {}
-        },
-        {
-            id: 6,
-            title: "Pokemon Stat Search",
-            image: pic4,
-            github: "https://github.com/MohamedImran7868/Pokemon",
-            description: "Retrieves and displays attributes of Pokémon by name or ID.",
-            tags: ["HTML/CSS","JavaScript", "API Integration"],
-            details: {
-                inputs: [
-                    "Pikachu (name)",
-                    "2 (id)"
-                ]
-            }
-        },
-        {
-            id: 7,
-            title: "Cash Register",
-            image: pic5,
-            github: "https://github.com/MohamedImran7868/Cash-Register",
-            description: "Calculates change based on user input.",
-            tags: ["HTML/CSS","JavaScript"],
-            details: {}
         }
     ];
 
