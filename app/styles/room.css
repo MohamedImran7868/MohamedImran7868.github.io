@@ -1,0 +1,800 @@
+/* ---- the scene */
+.stage {
+  position: fixed;
+  inset: 0;
+}
+
+.still,
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Still pictures of every place: a stand-in while the room loads, and the room itself without 3D. */
+.stage {
+  --still-room: url('/still/wide-light-room.webp');
+  --still-projects: url('/still/wide-light-projects.webp');
+  --still-work: url('/still/wide-light-work.webp');
+  --still-skills: url('/still/wide-light-skills.webp');
+  --still-off: url('/still/wide-light-off.webp');
+  --still-contact: url('/still/wide-light-contact.webp');
+}
+
+[data-theme='dark'] .stage {
+  --still-room: url('/still/wide-dark-room.webp');
+  --still-projects: url('/still/wide-dark-projects.webp');
+  --still-work: url('/still/wide-dark-work.webp');
+  --still-skills: url('/still/wide-dark-skills.webp');
+  --still-off: url('/still/wide-dark-off.webp');
+  --still-contact: url('/still/wide-dark-contact.webp');
+}
+
+.still {
+  background: var(--still) center / cover no-repeat;
+  transition: opacity 800ms;
+}
+
+.stage canvas {
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 800ms;
+}
+
+.stage[data-status='ready'] canvas {
+  opacity: 1;
+}
+
+.stage[data-status='ready'] .still {
+  opacity: 0;
+}
+
+.tip {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fade-in var(--quick);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- places and their cards */
+.home {
+  --side: max(30px, calc(50vw - 610px));
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.place {
+  height: 160vh;
+}
+
+.place-text {
+  position: sticky;
+  top: calc(50vh - 4px);
+  width: min(400px, 38vw);
+  margin-left: var(--side);
+  transform: translateY(-50%);
+  opacity: 0;
+  transition:
+    opacity 400ms,
+    background-color var(--light);
+}
+
+.place[data-now] .place-text,
+.place-text:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.home[data-panel] .place-text {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.place-text.card,
+.panel {
+  /* A soft edge shows that there is more to scroll. */
+  max-height: calc(100vh - 176px);
+  max-height: calc(100dvh - 176px);
+  overflow-y: auto;
+  background:
+    linear-gradient(var(--card) 40%, transparent) top / 100% 36px no-repeat local,
+    linear-gradient(transparent, var(--card) 60%) bottom / 100% 36px no-repeat local,
+    linear-gradient(rgb(19 38 79 / 0.16), transparent) top / 100% 10px no-repeat scroll,
+    linear-gradient(transparent, rgb(19 38 79 / 0.16)) bottom / 100% 10px no-repeat scroll,
+    var(--card);
+}
+
+.place-text > p:not(.note, .role),
+.panel > p {
+  margin-top: 8px;
+}
+
+.place-text > .row,
+.panel > .row {
+  margin-top: 16px;
+}
+
+/* Colour runs in behind each keyword when the card arrives, once per visit. */
+.home .keyword {
+  background-size: 0 100%;
+}
+
+.place[data-seen] .keyword {
+  background-size: 100% 100%;
+  transition: background-size 500ms cubic-bezier(0.3, 0.7, 0.2, 1) calc(250ms + var(--i) * 160ms);
+}
+
+/* room */
+#room .place-text {
+  width: min(490px, 38vw);
+}
+
+#room .role {
+  margin-top: 18px;
+}
+
+.hello-text {
+  max-width: 25em;
+  font-size: 1.25rem;
+}
+
+#room .row {
+  margin-top: 24px;
+}
+
+/* projects */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.card-top .note {
+  flex: none;
+}
+
+.cases,
+.proofs {
+  display: grid;
+}
+
+/* All of them share one spot, so the card never changes height. */
+.case,
+.proof {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 180ms;
+}
+
+.case {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 14px;
+}
+
+.case[data-now],
+.proof[data-now] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.case p:not(.note) {
+  margin-top: 6px;
+}
+
+.case .button {
+  margin-top: auto;
+}
+
+.case p:not(.note) + .button {
+  translate: 0 14px;
+}
+
+.case-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  width: max-content;
+  margin: -32px 0 0 auto;
+  position: relative;
+}
+
+.tv-picture {
+  position: fixed;
+  pointer-events: none;
+  view-transition-name: project-picture;
+}
+
+/* work */
+#work h2 {
+  font-size: 1.71875rem;
+}
+
+#work h3 {
+  margin-top: 12px;
+  font-size: 1.25rem;
+}
+
+#work .job-text {
+  margin-top: 4px;
+  font-size: 1.0625rem;
+  line-height: 1.42;
+}
+
+.place-text .facts {
+  margin-top: 14px;
+}
+
+#work .button {
+  margin-top: 16px;
+}
+
+/* skills */
+.chips {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--tap),
+    border-color var(--tap),
+    color var(--tap);
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--main);
+  border-color: var(--main);
+  color: var(--on-main);
+}
+
+.proofs {
+  margin-top: 16px;
+}
+
+.proof p {
+  margin-top: 6px;
+}
+
+/* off work */
+#off .button.wide {
+  margin-top: 8px;
+}
+
+.games .button {
+  padding: 0 15px;
+  font-size: 0.9375rem;
+}
+
+/* contact */
+.contact-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.field {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.4 var(--text);
+  transition:
+    border-color var(--quick),
+    background-color var(--light);
+}
+
+textarea.field {
+  max-height: 160px;
+  resize: none;
+  field-sizing: content;
+}
+
+.field:focus {
+  border-color: var(--main);
+}
+
+.field[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.field-error,
+.problem {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--error);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.field-error {
+  margin-top: 5px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: var(--main);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sent-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.big-tick {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--main);
+  color: var(--on-main);
+}
+
+.big-tick path {
+  stroke-dasharray: 30;
+  animation: draw 260ms 150ms ease-out backwards;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 30;
+  }
+}
+
+/* ---- the robot's questions, and the penalty game */
+.panel {
+  position: fixed;
+  z-index: 4;
+  top: 50%;
+  left: max(30px, calc(50vw - 610px));
+  width: min(400px, 38vw);
+  translate: 0 -50%;
+  animation: panel-in 250ms var(--ease);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.guide-hello {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.guide-hello p {
+  flex: 1;
+  font-weight: 600;
+}
+
+.questions {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.questions li {
+  animation: panel-in 250ms var(--ease) backwards;
+}
+
+.questions li:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.questions li:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.questions li:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.questions .chip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 16px;
+  font-size: 1rem;
+  text-align: left;
+  white-space: normal;
+}
+
+.questions .icon {
+  color: var(--main);
+}
+
+/* Beside the card, so it never covers the words it points to. */
+.answer-spot {
+  position: fixed;
+  z-index: 5;
+  top: 88px;
+  left: calc(max(30px, 50vw - 610px) + min(400px, 38vw) + 16px);
+  width: 340px;
+  pointer-events: none;
+}
+
+.answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 8px 4px 14px;
+  box-shadow: 0 10px 30px rgb(19 38 79 / 0.16);
+  font-size: 1rem;
+  line-height: 1.4;
+  pointer-events: auto;
+  animation: panel-in 250ms 300ms var(--ease) backwards;
+}
+
+.answer > div {
+  flex: 1;
+}
+
+.answer .close {
+  margin: -6px 0 0;
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.sides .button {
+  padding: 0;
+}
+
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 14px;
+}
+
+.marks {
+  display: flex;
+  gap: 8px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--main);
+  border-radius: 50%;
+  color: var(--main);
+}
+
+.mark.goal {
+  background: var(--main);
+  color: var(--on-main);
+}
+
+.mark.next {
+  border: 2px dashed var(--line);
+}
+
+.panel > .text-button {
+  margin: 4px 0 -12px;
+}
+
+/* ---- the menu */
+.places-nav {
+  position: fixed;
+  z-index: 6;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  max-width: calc(100vw - 16px);
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--card);
+  overflow-x: auto;
+  scrollbar-width: none;
+  transform: translateX(-50%);
+  transition: background-color var(--light);
+}
+
+.places-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 17px;
+  border-radius: 99px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--move);
+}
+
+.places-nav a[aria-current] {
+  color: var(--on-main);
+}
+
+.nav-marker {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 44px;
+  border-radius: 99px;
+  background: var(--main);
+  transition:
+    transform var(--move) var(--ease),
+    width var(--move) var(--ease),
+    background-color var(--light);
+}
+
+@media (max-width: 820px) {
+  .stage {
+    --still-room: url('/still/tall-light-room.webp');
+    --still-projects: url('/still/tall-light-projects.webp');
+    --still-work: url('/still/tall-light-work.webp');
+    --still-skills: url('/still/tall-light-skills.webp');
+    --still-off: url('/still/tall-light-off.webp');
+    --still-contact: url('/still/tall-light-contact.webp');
+  }
+
+  [data-theme='dark'] .stage {
+    --still-room: url('/still/tall-dark-room.webp');
+    --still-projects: url('/still/tall-dark-projects.webp');
+    --still-work: url('/still/tall-dark-work.webp');
+    --still-skills: url('/still/tall-dark-skills.webp');
+    --still-off: url('/still/tall-dark-off.webp');
+    --still-contact: url('/still/tall-dark-contact.webp');
+  }
+
+  .place {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .place-text {
+    top: auto;
+    bottom: calc(66px + max(18px, env(safe-area-inset-bottom)));
+    width: auto;
+    margin: 0 12px;
+    transform: none;
+  }
+
+  .place-text.card,
+  .panel {
+    max-height: 61vh;
+    max-height: 61dvh;
+  }
+
+  .place#room {
+    justify-content: flex-start;
+  }
+
+  #room .place-text {
+    top: 78px;
+    bottom: auto;
+    width: auto;
+    margin: 78px 20px 0;
+  }
+
+  #room h1 {
+    font-size: 2.625rem;
+  }
+
+  #room .role {
+    margin-top: 12px;
+  }
+
+  .hello-text {
+    font-size: 1.0625rem;
+  }
+
+  :lang(ms) .hello-text {
+    font-size: 1rem;
+  }
+
+  #room .row {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  #work h2 {
+    font-size: 1.5625rem;
+  }
+
+  :lang(ms) #work h2 {
+    font-size: 1.46875rem;
+  }
+
+  #work .job-text {
+    font-size: 0.96875rem;
+  }
+
+  #work .facts dd {
+    font-size: 1.375rem;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 12px -20px 0;
+    padding: 0 20px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chips li {
+    flex: none;
+  }
+
+  .games.row {
+    gap: 6px;
+  }
+
+  .games .button {
+    padding: 0 11px;
+    font-size: 0.875rem;
+  }
+
+  .contact-form {
+    gap: 9px;
+  }
+
+  .panel {
+    top: auto;
+    right: 12px;
+    bottom: calc(66px + max(18px, env(safe-area-inset-bottom)));
+    left: 12px;
+    width: auto;
+    translate: none;
+  }
+
+  .answer-spot {
+    top: 74px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+
+  .places-nav a {
+    padding: 0 11px;
+    font-size: 0.875rem;
+  }
+
+  :lang(ms) .places-nav a {
+    padding: 0 9px;
+    font-size: 0.84375rem;
+  }
+
+  .places-nav a:first-of-type {
+    display: none;
+  }
+}
+
+/* A phone held sideways: half the width, and the card scrolls inside itself. */
+@media (min-width: 821px) and (max-height: 560px) {
+  .place-text.card,
+  .panel {
+    max-height: calc(100dvh - 140px);
+  }
+
+  #room .place-text {
+    top: 50vh;
+    width: 41vw;
+  }
+
+  #room h1 {
+    font-size: 1.75rem;
+  }
+
+  #room .role,
+  #room .row {
+    margin-top: 8px;
+  }
+
+  .hello-text {
+    font-size: 0.9375rem;
+  }
+}
+
+/* A small, short phone: smaller words, so the room still shows below them. */
+@media (max-width: 820px) and (max-height: 640px) {
+  #room .place-text {
+    top: 70px;
+    margin-top: 70px;
+  }
+
+  #room h1 {
+    font-size: 1.875rem;
+  }
+
+  #room .role {
+    margin-top: 6px;
+    font-size: 1rem;
+  }
+
+  #room .hello-text {
+    font-size: 0.9375rem;
+  }
+
+  #room .button {
+    padding: 0 14px;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .keyword {
+    background-size: 100% 100%;
+  }
+}

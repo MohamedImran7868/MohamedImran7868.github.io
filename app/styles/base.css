@@ -1,0 +1,485 @@
+/* ---- colours. Every text and background pair is at least 4.5:1. */
+:root {
+  --page: #dff1fd;
+  --card: #ffffff;
+  --ink: #13264f;
+  --muted: #4a5e88;
+  --main: #1f55d6;
+  --on-main: #ffffff;
+  --highlight: #ffe17a;
+  --line: #9db7dc;
+  --error: #b3261e;
+  --tray-1: #13264f;
+  --tray-2: #1f55d6;
+  --tray-3: #c2412d;
+
+  --title: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+  --text: 'Nunito Sans Variable', 'Nunito Sans', system-ui, sans-serif;
+
+  --quick: 150ms;
+  --tap: 200ms;
+  --move: 260ms;
+  --light: 700ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --page: #1a3478;
+  --card: #24448f;
+  --ink: #f5f9ff;
+  --muted: #c4d4f6;
+  --main: #ffd24d;
+  --on-main: #13264f;
+  --highlight: #3e68cf;
+  --line: #7f9bdb;
+  --error: #ffb4a8;
+  color-scheme: dark;
+}
+
+/* ---- elements */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--page);
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1.125rem/1.5 var(--text);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--light),
+    color var(--light);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--title);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 5.4vw, 4.5rem);
+}
+
+h2 {
+  font-size: 2.125rem;
+}
+
+h3 {
+  font-size: 1.3125rem;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:is(a, button, input, textarea):focus-visible {
+  outline: 3px solid var(--main);
+  outline-offset: 3px;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.icon {
+  flex: none;
+}
+
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- shared pieces */
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 24px 28px 26px;
+  transition: background-color var(--light);
+}
+
+.role {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 2px solid var(--main);
+  border-radius: 99px;
+  background: var(--main);
+  color: var(--on-main);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform var(--tap) var(--ease),
+    background-color var(--light),
+    color var(--light),
+    border-color var(--light);
+}
+
+.button.quiet {
+  background: transparent;
+  color: var(--main);
+}
+
+.button.on-card {
+  background: var(--card);
+}
+
+.button.bright {
+  background: var(--highlight);
+  border-color: var(--highlight);
+  color: var(--ink);
+}
+
+.button.wide {
+  width: 100%;
+}
+
+.button.round {
+  width: 46px;
+  padding: 0;
+}
+
+.button[aria-disabled='true'],
+.button:disabled {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .button:not([aria-disabled='true'], :disabled):hover {
+    transform: translateY(-2px);
+  }
+}
+
+.button:not([aria-disabled='true'], :disabled):active {
+  transform: scale(0.97);
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--main);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+}
+
+/* Keywords are bold from the start. The colour is an extra. */
+.keyword {
+  margin: 0 -0.14em;
+  padding: 0 0.14em;
+  border-radius: 0.25em;
+  background: linear-gradient(var(--highlight), var(--highlight)) no-repeat 0 0 / 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  font-weight: 700;
+}
+
+.facts {
+  display: flex;
+  gap: 24px;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.facts dd {
+  font: 600 1.75rem/1.1 var(--title);
+}
+
+/* ---- top bar */
+.top-bar {
+  position: fixed;
+  z-index: 6;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px max(30px, calc(50vw - 610px));
+  pointer-events: none;
+}
+
+.top-bar > * {
+  pointer-events: auto;
+}
+
+.bar-name,
+.bar-button,
+.bar-languages {
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color var(--light),
+    color var(--light);
+}
+
+.bar-name {
+  min-height: 46px;
+  padding: 0 20px 2px;
+  font: 600 1.5rem/1 var(--title);
+  letter-spacing: -0.015em;
+}
+
+.bar-tools {
+  display: flex;
+  gap: 10px;
+}
+
+.bar-button {
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.bar-languages {
+  padding: 1px;
+}
+
+.bar-languages a {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  min-height: 44px;
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bar-languages a[aria-current] {
+  background: var(--main);
+  color: var(--on-main);
+  transition: background-color var(--light);
+}
+
+:root[data-theme='dark'] .only-light,
+:root:not([data-theme='dark']) .only-dark {
+  display: none;
+}
+
+/* ---- the pill that says what happened */
+.pill-spot {
+  position: fixed;
+  z-index: 7;
+  top: 84px;
+  left: 0;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.pill {
+  padding: 10px 20px;
+  border-radius: 99px;
+  background: var(--main);
+  color: var(--on-main);
+  font-weight: 700;
+  white-space: nowrap;
+  animation:
+    pill-in 250ms var(--ease),
+    fade-out 200ms 1500ms forwards;
+}
+
+@keyframes pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  .role {
+    font-size: 1.25rem;
+  }
+
+  .card {
+    padding: 18px 20px 20px;
+  }
+
+  .button {
+    padding: 0 16px;
+    font-size: 0.9375rem;
+  }
+
+  .button.round {
+    padding: 0;
+  }
+
+  .top-bar {
+    padding: 12px 16px;
+  }
+
+  .bar-tools {
+    gap: 7px;
+  }
+
+  .bar-button {
+    justify-content: center;
+    width: 46px;
+    padding: 0;
+  }
+
+  .bar-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 365px) {
+  .top-bar {
+    padding: 12px 10px;
+  }
+
+  .bar-name {
+    padding: 0 14px 2px;
+    font-size: 1.25rem;
+  }
+
+  .bar-tools {
+    gap: 4px;
+  }
+}
+
+/* Slides, lifts and sweeps become instant. Colours still change. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .pill {
+    animation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
