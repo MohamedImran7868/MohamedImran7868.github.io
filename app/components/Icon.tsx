@@ -11,7 +11,6 @@ const paths = {
   mail: 'M3 6h18v12H3zM3 7l9 7 9-7',
   copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   document: 'M7 3h7l5 5v13H7zM14 3v5h5',
-  warning: 'M12 4l9 16H3zM12 10v4M12 17v.5',
 };
 
 export type IconName = keyof typeof paths;

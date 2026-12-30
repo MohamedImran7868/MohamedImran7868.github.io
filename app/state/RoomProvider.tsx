@@ -7,8 +7,8 @@ import type { Room, RoomEvents } from '~/room/createRoom';
 import { usePenalty } from './usePenalty';
 
 /** loading: a still picture stands in. none: this device can't show 3D, so the picture stays. */
-export type RoomStatus = 'loading' | 'ready' | 'none';
-export type Panel = 'guide' | 'penalty';
+type RoomStatus = 'loading' | 'ready' | 'none';
+type Panel = 'guide' | 'penalty';
 type Pill = { id: number; text: string; detail?: string };
 
 const PILL_STAYS = 1700;

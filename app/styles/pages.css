@@ -224,32 +224,17 @@
   height: auto;
 }
 
-.project-picture.upright,
-.project-picture.drawn {
+.project-picture.upright {
   display: grid;
+  grid-template-rows: 100%;
   place-items: center;
   aspect-ratio: 16 / 10;
-  cursor: default;
 }
 
-.project-picture.upright {
-  cursor: zoom-in;
-}
-
-.project-picture.upright img,
-.project-picture.drawn svg {
+.project-picture.upright img {
   width: auto;
   height: 88%;
   border-radius: 14px;
-}
-
-.drawing-amount {
-  font-family: var(--title);
-  font-weight: 600;
-}
-
-.project figcaption {
-  margin-top: 0.5rem;
 }
 
 .large-picture {
@@ -281,6 +266,20 @@
   top: 0.625rem;
   right: 0.625rem;
   background: var(--card);
+}
+
+.project-team {
+  margin-top: 0.75rem;
+}
+
+.story {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.story p {
+  margin-top: 0.5rem;
 }
 
 .features {
@@ -565,8 +564,13 @@
   }
 
   .project-top,
+  .story,
   .features {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .story {
+    gap: 1.375rem;
   }
 
   .project-summary {

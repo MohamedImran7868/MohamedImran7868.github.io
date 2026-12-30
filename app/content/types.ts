@@ -9,7 +9,7 @@ export type Place = (typeof places)[number];
 export type Side = 'left' | 'middle' | 'right';
 export type ThingName = 'lamp' | 'ball' | 'dumbbell' | 'shoes' | 'robot' | 'monitor' | 'tv' | 'phone' | 'pad';
 
-export type Job = { title: string; when: string; points: RichText[]; summary: RichText };
+type Job = { title: string; when: string; points: RichText[]; summary: RichText };
 export type GuideQuestion = 'work' | 'project' | 'football' | 'contact';
 
 export type Words = {
@@ -68,7 +68,12 @@ export type Words = {
   };
   project: {
     back: string;
+    why: string;
+    hard: string;
+    better: string;
     built: string;
+    /** Instead of "What I built" when others worked on it too. */
+    does: string;
     builtSoFar: string;
     madeOf: string;
     layers: [string, string, string];
@@ -77,7 +82,6 @@ export type Words = {
     backEnd: string;
     next: string;
     unreleased: string;
-    drawing: string;
     enlarge: string;
     close: string;
   };

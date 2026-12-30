@@ -15,7 +15,7 @@ export const pathIn = (lang: Lang, path: string) => {
   return path === '/' ? '/ms' : `/ms${path}`;
 };
 
-export const englishPath = (pathname: string) => pathname.replace(/^\/ms(?=\/|$)/, '').replace(/\/+$/, '') || '/';
+const englishPath = (pathname: string) => pathname.replace(/^\/ms(?=\/|$)/, '').replace(/\/+$/, '') || '/';
 
 export const useLanguage = () => {
   const { pathname } = useLocation();

@@ -6,6 +6,8 @@ Live at https://mohamedimran7868.github.io/, in English and Bahasa Melayu.
 
 ## Run it
 
+You need Node 22.22 or newer.
+
 ```sh
 npm install
 npm run dev
@@ -40,4 +42,4 @@ React, TypeScript and React Router, which writes every page as plain HTML so it 
 - `app/stage` puts the room behind the page and handles touch.
 - `app/home` has the six places on the home page.
 - `app/routes` has one file for each kind of page.
-- `public/still` has the still pictures, and `public/share` the ones shown when a link is shared.
+- `public/still` has the still pictures, and `public/share` the ones shown when a link is shared. Take both again after changing the room, its cameras or a project's picture.

@@ -1,6 +1,6 @@
 import { type Place, places } from '~/content/types';
 
-export const elementOf = (place: Place) => document.getElementById(place);
+const elementOf = (place: Place) => document.getElementById(place);
 
 /**
  * Where the visitor is between the places, 0 to 5.

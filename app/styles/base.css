@@ -11,7 +11,6 @@
   --tint: rgb(31 85 214 / 0.1);
   --highlight: #ffe17a;
   --line: #9db7dc;
-  --error: #b3261e;
   --tray-1: #13264f;
   --tray-2: #1f55d6;
   --tray-3: #c2412d;
@@ -42,7 +41,6 @@
   --tint: rgb(255 210 77 / 0.16);
   --highlight: #3e68cf;
   --line: #7f9bdb;
-  --error: #ffb4a8;
   color-scheme: dark;
 }
 
@@ -90,8 +88,7 @@ h3,
 p,
 ul,
 dl,
-dd,
-figure {
+dd {
   margin: 0;
   padding: 0;
 }
