@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router';
+import { Copyright } from '~/components/Copyright';
 import { Icon } from '~/components/Icon';
 import { OutLink } from '~/components/OutLink';
 import { Rich } from '~/components/Rich';
@@ -131,6 +132,7 @@ const CaseStudy = ({ project, index }: { project: Project; index: number }) => {
             <Icon name="next" />
           </Link>
         </footer>
+        <Copyright />
       </div>
 
       <Screens key={`${project.slug}-screens`} project={project} />

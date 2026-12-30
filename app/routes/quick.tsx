@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Copyright } from '~/components/Copyright';
 import { Icon } from '~/components/Icon';
 import { ProfileLinks } from '~/components/ProfileLinks';
 import { ResumeLink } from '~/components/ResumeLink';
@@ -106,6 +107,8 @@ export default function Quick() {
         <h2>{headings.languages}</h2>
         <p>{quick.languages}</p>
       </section>
+
+      <Copyright />
     </main>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { Copyright } from '~/components/Copyright';
 import { languageOf, useLanguage, wordsFor } from '~/lib/language';
 import { newAddressFor } from '~/lib/oldAddress';
 import type { Route } from './+types/not-found';
@@ -25,6 +26,7 @@ export const UnknownPage = () => {
       <Link to={to('/')} className="button">
         {w.notFound.back}
       </Link>
+      <Copyright />
     </main>
   );
 };

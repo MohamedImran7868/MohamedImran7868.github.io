@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { CopyEmail } from '~/components/CopyEmail';
+import { Copyright } from '~/components/Copyright';
 import { Icon } from '~/components/Icon';
 import { ProfileLinks } from '~/components/ProfileLinks';
 import { ResumeLink } from '~/components/ResumeLink';
@@ -130,6 +131,8 @@ export default function Home() {
           </div>
         </Passage>
       </section>
+
+      <Copyright />
 
       {/* The journey is scrolled through on this empty height. */}
       <div className="track" style={{ height: `${(TOTAL + 1) * 100}lvh` }} />

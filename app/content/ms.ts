@@ -2,6 +2,7 @@ import type { Words } from './types';
 
 export const ms: Words = {
   role: 'Jurutera Perisian (Software Engineer)',
+  rights: 'Hak cipta terpelihara.',
   meta: {
     title: 'Mohamed Imran, Jurutera Perisian (Software Engineer)',
     description:

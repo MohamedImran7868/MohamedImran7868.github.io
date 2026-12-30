@@ -15,6 +15,8 @@ type Fact = { label: string; value: string };
 
 export type Words = {
   role: string;
+  /** Follows the copyright line. */
+  rights: string;
   meta: { title: string; description: string; quickTitle: string; quickDescription: string };
   bar: { night: string; day: string; language: string; pages: string; home: string };
   nav: Record<Exclude<Page, 'hello'>, string>;
