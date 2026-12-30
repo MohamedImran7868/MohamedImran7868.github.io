@@ -7,7 +7,7 @@ const paths = {
 
 /** The logos of GitHub and LinkedIn, from Simple Icons. */
 export const BrandIcon = ({ name }: { name: keyof typeof paths }) => (
-  <svg className="icon" style={{ width: '1.25rem', height: '1.25rem' }} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg className="icon" style={{ width: '1.125rem', height: '1.125rem' }} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d={paths[name]} />
   </svg>
 );

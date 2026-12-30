@@ -5,6 +5,6 @@ import { Icon } from './Icon';
 export const OutLink = ({ href, className, children }: { href: string; className?: string; children: ReactNode }) => (
   <a className={className} href={href} target="_blank" rel="noreferrer">
     {children}
-    <Icon name="out" size={18} />
+    <Icon name="out" size={16} />
   </a>
 );

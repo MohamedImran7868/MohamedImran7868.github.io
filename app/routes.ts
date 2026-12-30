@@ -1,6 +1,6 @@
 import { type RouteConfig, layout, route } from '@react-router/dev/routes';
 
-// "ms?" keeps English and Bahasa Melayu on the same route, so the room stays on screen when the language changes.
+// "ms?" keeps English and Bahasa Melayu on the same route, so the 3D scene stays on screen when the language changes.
 export default [
   layout('layout/Shell.tsx', [
     route('ms?', 'routes/home.tsx'),

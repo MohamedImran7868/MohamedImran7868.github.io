@@ -1,89 +1,56 @@
 export type Lang = 'en' | 'ms';
 
-/** Text where **keyword** parts are shown bold with a highlight. */
+/** Text where **keyword** parts are shown bold and underlined. */
 export type RichText = string;
 
-export const places = ['room', 'projects', 'work', 'skills', 'off', 'contact'] as const;
-export type Place = (typeof places)[number];
+/** The five pages of the journey, in order. Each one is entered through an object on the page before it. */
+export const pages = ['hello', 'projects', 'work', 'approach', 'contact'] as const;
+export type Page = (typeof pages)[number];
 
-export type Side = 'left' | 'middle' | 'right';
-export type ThingName = 'lamp' | 'ball' | 'dumbbell' | 'shoes' | 'robot' | 'monitor' | 'tv' | 'phone' | 'pad';
+/** A few lines beside the object on screen. */
+export type Passage = { note: string; title: string; text: RichText };
 
-type Job = { title: string; when: string; points: RichText[]; summary: RichText };
-export type GuideQuestion = 'work' | 'project' | 'football' | 'contact';
+type Job = { title: string; when: string; points: RichText[] };
+type Fact = { label: string; value: string };
 
 export type Words = {
   role: string;
   meta: { title: string; description: string; quickTitle: string; quickDescription: string };
-  bar: { quick: string; room: string; night: string; day: string; language: string; places: string };
-  nav: Record<Place, string>;
-  hello: { title: string; text: RichText; ask: string };
-  projects: { title: string; count: (n: number, of: number) => string; open: string; openUnfinished: string; previous: string; next: string };
-  work: { title: string; jobs: [Job, Job]; facts: { label: string; value: string }[]; pay: string };
-  skills: { title: string; text: string };
-  off: { title: string; text: string; kick: string; rep: string; run: string; penalties: string; goals: string; reps: string; laps: string };
-  contact: {
-    title: string;
-    text: string;
-    emailMe: string;
-    copy: string;
-    copyLabel: string;
-    copied: string;
-    /** Asked before the link that opens Gmail. */
-    noApp: string;
-    gmail: string;
-    resume: string;
+  bar: { night: string; day: string; language: string; pages: string; home: string };
+  nav: Record<Exclude<Page, 'hello'>, string>;
+  hello: Passage & { projects: string; quick: string };
+  projects: { title: string; open: string };
+  work: Passage[];
+  approach: Passage[];
+  contact: Passage & { email: string; copy: string; copied: string; resume: string };
+  /** Words drawn inside the 3D scenes. */
+  scene: { work: string; approach: string; role: string; scope: string };
+  caseStudy: {
+    count: (n: number, of: number) => string;
+    close: string;
+    purpose: string;
+    decision: string;
+    limits: string;
+    highlights: string;
+    layers: [screens: string, logic: string, data: string];
+    screens: string;
+    screen: (name: string, n: number, of: number) => string;
+    live: string;
+    code: string;
+    clientCode: string;
+    apiCode: string;
+    next: string;
   };
-  guide: { title: string; hello: string; ask: Record<GuideQuestion, string>; answer: Record<GuideQuestion, string>; footballNoRoom: string; another: string; close: string };
-  penalty: {
-    title: string;
-    shot: (n: number) => string;
-    ready: string;
-    away: Record<Side, string>;
-    goal: string;
-    saved: string;
-    missed: string;
-    sides: Record<Side, string>;
-    noBest: string;
-    best: (n: number) => string;
-    newBest: string;
-    stop: string;
-    again: string;
-    tryAgain: string;
-    results: { title: string; text: string }[];
-    marks: { goal: string; saved: string; missed: string; next: string };
-  };
-  pills: { goal: string; paid: string; rep: string; lap: string; hello: string; saved: string; missed: string };
-  things: Record<ThingName, string>;
-  screens: { paid: string; newMessage: string };
-  noRoom: string;
   quick: {
     line: RichText;
     headings: { work: string; skills: string; projects: string; education: string; languages: string };
+    jobs: Job[];
+    facts: Fact[];
     skills: { label: string; items: string }[];
     degree: string;
     school: string;
     languages: string;
     company: string;
-  };
-  project: {
-    back: string;
-    why: string;
-    hard: string;
-    better: string;
-    built: string;
-    /** Instead of "What I built" when others worked on it too. */
-    does: string;
-    builtSoFar: string;
-    madeOf: string;
-    layers: [string, string, string];
-    code: string;
-    frontEnd: string;
-    backEnd: string;
-    next: string;
-    unreleased: string;
-    enlarge: string;
-    close: string;
   };
   notFound: { title: string; text: string; back: string };
 };
