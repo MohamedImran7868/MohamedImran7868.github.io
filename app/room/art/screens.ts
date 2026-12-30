@@ -7,10 +7,8 @@ const shots = new Map<ProjectSlug, HTMLImageElement>();
 export const loadShots = () =>
   Promise.all(
     projects.map(async ({ slug }) => {
-      const url = pictures[slug];
-      if (!url) return;
       const image = new Image();
-      image.src = url;
+      image.src = pictures[slug];
       await image.decode().catch(() => {
         // The TV shows the project name on its colour instead.
       });
@@ -20,13 +18,6 @@ export const loadShots = () =>
 
 const TV_WIDTH = 960;
 const TV_HEIGHT = 544;
-
-const drawLedgerPhone = (g: CanvasRenderingContext2D) => {
-  box(g, 610, 70, 250, 440, 30, '#FBFAF6');
-  box(g, 610, 70, 250, 190, [30, 30, 0, 0], '#1E3524');
-  write(g, 'RM 512.40', 735, 190, titleFont(44), '#fff', 'center');
-  [70, 120, 46, 96, 140].forEach((height, i) => box(g, 638 + i * 42, 450 - height, 26, height, 6, i === 4 ? '#33573D' : '#9BC3A5'));
-};
 
 const drawUprightShot = (g: CanvasRenderingContext2D, shot: HTMLImageElement) => {
   g.save();
@@ -69,7 +60,6 @@ export const drawTv = ({ g, w, h, texture }: Artwork, project: Project, note: st
     g.fillRect(0, 0, TV_WIDTH, TV_HEIGHT);
     disc(g, 720, 270, 330, 'rgba(255,255,255,.12)');
     if (shot) drawUprightShot(g, shot);
-    else if (project.slug === 'pocketledger') drawLedgerPhone(g);
     drawName(g, project.name, note);
   }
   g.restore();

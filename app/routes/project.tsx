@@ -56,13 +56,25 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
           <p className="project-summary">
             <Rich text={text.summary} />
           </p>
+          {text.team && <p className="note project-team">{text.team}</p>}
           <CodeLinks project={project} />
         </div>
         <Picture project={project} />
       </div>
 
+      <section className="story">
+        {(['why', 'hard', 'better'] as const).map((part) => (
+          <div key={part}>
+            <h2>{w.project[part]}</h2>
+            <p>
+              <Rich text={text.story[part]} />
+            </p>
+          </div>
+        ))}
+      </section>
+
       <section>
-        <h2>{project.unreleased ? w.project.builtSoFar : w.project.built}</h2>
+        <h2>{project.unreleased ? w.project.builtSoFar : text.team ? w.project.does : w.project.built}</h2>
         <div className="features">
           {text.features.map((feature) => (
             <div key={feature.title} className="card">
@@ -123,16 +135,6 @@ const Picture = ({ project }: { project: Project }) => {
   const alt = project.text[lang].pictureAlt;
   const source = pictures[project.slug];
 
-  if (!source) {
-    return (
-      <figure>
-        <div className="project-picture drawn">
-          <LedgerDrawing label={alt} />
-        </div>
-        <figcaption className="note">{w.project.drawing}</figcaption>
-      </figure>
-    );
-  }
   return (
     <>
       <button type="button" className={project.upright ? 'project-picture upright' : 'project-picture'} title={w.project.enlarge} onClick={() => dialog.current?.showModal()}>
@@ -147,17 +149,3 @@ const Picture = ({ project }: { project: Project }) => {
     </>
   );
 };
-
-/** The same drawing the TV shows, until there is a real screenshot. */
-const LedgerDrawing = ({ label }: { label: string }) => (
-  <svg viewBox="0 0 250 440" role="img" aria-label={label}>
-    <rect width={250} height={440} rx={30} fill="#FBFAF6" />
-    <path d="M0 190V30A30 30 0 0 1 30 0H220A30 30 0 0 1 250 30V190Z" fill="#1E3524" />
-    <text x={125} y={120} textAnchor="middle" fontSize={42} fill="#fff" className="drawing-amount">
-      RM 512.40
-    </text>
-    {[70, 120, 46, 96, 140].map((height, i) => (
-      <rect key={height} x={28 + i * 42} y={380 - height} width={26} height={height} rx={6} fill={i === 4 ? '#33573D' : '#9BC3A5'} />
-    ))}
-  </svg>
-);

@@ -3,7 +3,7 @@ import { store } from './storage';
 
 export type Theme = 'light' | 'dark';
 
-export const THEME_KEY = 'theme';
+const THEME_KEY = 'theme';
 export const LANGUAGE_KEY = 'language';
 
 /** Runs in <head> before the first paint, so the page never flashes the wrong colours or language. */
@@ -17,7 +17,7 @@ const subscribe = (listener: () => void) => {
   return () => void listeners.delete(listener);
 };
 
-export const currentTheme = (): Theme => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+const currentTheme = (): Theme => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
 export const toggleTheme = () => {
   const next: Theme = currentTheme() === 'dark' ? 'light' : 'dark';
