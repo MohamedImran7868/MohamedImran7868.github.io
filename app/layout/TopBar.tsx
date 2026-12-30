@@ -1,70 +1,42 @@
-import { Link, useLocation } from 'react-router';
-import { Icon } from '~/components/Icon';
-import type { Lang } from '~/content/types';
-import { pathIn, useLanguage } from '~/lib/language';
-import { store } from '~/lib/storage';
-import { LANGUAGE_KEY, toggleTheme } from '~/lib/theme';
-import { goTo } from '~/lib/places';
-import { BackLink } from './BackLink';
+import type { MouseEvent } from 'react';
+import { Link } from 'react-router';
+import { Logo } from '~/components/Logo';
+import { type Page, pages } from '~/content/types';
+import { useCurrentPage } from '~/journey/currentPage';
+import { arrivalAt } from '~/journey/plan';
+import { isJourney, jumpTo } from '~/journey/travel';
+import { useLanguage } from '~/lib/language';
+import { Tools } from './Tools';
 
-const languages: { lang: Lang; label: string; name: string }[] = [
-  { lang: 'en', label: 'EN', name: 'English' },
-  { lang: 'ms', label: 'BM', name: 'Bahasa Melayu' },
-];
+const menu = pages.filter((page) => page !== 'hello');
 
 export const TopBar = () => {
-  const { lang, w, path, to } = useLanguage();
-  const { hash } = useLocation();
+  const { w, path, to } = useLanguage();
+  const current = useCurrentPage();
   const isHome = path === '/';
 
+  /** On the journey the menu moves the camera. Everywhere else these are ordinary links. */
+  const jump = (page: Page) => (event: MouseEvent) => {
+    if (!isHome || !isJourney() || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    jumpTo(arrivalAt(pages.indexOf(page)));
+  };
+
   return (
-    <header className="top-bar">
-      <Link
-        to={to('/')}
-        className="bar-name"
-        onClick={(event) => {
-          if (!isHome) return;
-          event.preventDefault();
-          goTo('room');
-        }}
-      >
+    <header className={isHome ? 'top-bar over-scene' : 'top-bar'}>
+      <Link to={to('/')} className="mark" aria-label={w.bar.home} onClick={jump('hello')}>
+        <Logo />
         Imran
       </Link>
-      <div className="bar-tools">
-        {path === '/quick' ? (
-          <BackLink to={to('/')} className="bar-button" label={w.bar.room}>
-            <Icon name="home" />
-            <span className="bar-word">{w.bar.room}</span>
-          </BackLink>
-        ) : (
-          <Link to={to('/quick')} state={{ fromRoom: isHome }} className="bar-button" aria-label={w.bar.quick}>
-            <Icon name="quick" />
-            <span className="bar-word">{w.bar.quick}</span>
+      <nav aria-label={w.bar.pages}>
+        {menu.map((page) => (
+          <Link key={page} to={`${to('/')}#${page}`} aria-current={(isHome && page === current) || undefined} onClick={jump(page)}>
+            {w.nav[page]}
           </Link>
-        )}
-        <div className="bar-languages" role="group" aria-label={w.bar.language}>
-          {languages.map((option) => (
-            <Link
-              key={option.lang}
-              to={{ pathname: pathIn(option.lang, path), hash: isHome ? '' : hash }}
-              replace
-              preventScrollReset
-              lang={option.lang}
-              hrefLang={option.lang}
-              aria-label={option.name}
-              aria-current={option.lang === lang || undefined}
-              onClick={() => store(LANGUAGE_KEY, option.lang)}
-            >
-              {option.label}
-            </Link>
-          ))}
-        </div>
-        <button type="button" className="bar-button" onClick={toggleTheme}>
-          <Icon name="lamp" />
-          <span className="bar-word only-light">{w.bar.night}</span>
-          <span className="bar-word only-dark">{w.bar.day}</span>
-        </button>
-      </div>
+        ))}
+      </nav>
+      <Tools />
+      {isHome && <div id="bar" />}
     </header>
   );
 };

@@ -9,7 +9,7 @@ export const ResumeLink = ({ className }: { className?: string }) => {
   return (
     <a className={className} href={RESUME_URL} target="_blank" rel="noreferrer">
       {w.contact.resume}
-      <Icon name="document" size={18} />
+      <Icon name="document" />
     </a>
   );
 };

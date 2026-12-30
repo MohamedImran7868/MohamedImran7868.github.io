@@ -1,9 +1,12 @@
 // The first version of the site used /#/project style links, and before that it lived in /imran-portfolio/.
+// Notes was one of the projects until December 2026.
 const oldPages: Record<string, string> = {
   '': '/',
   '/about': '/#work',
   '/project': '/#projects',
   '/contact': '/#contact',
+  '/projects/notes': '/#projects',
+  '/ms/projects/notes': '/ms#projects',
 };
 
 const pageFor = (path: string) => oldPages[path.replace(/\/+$/, '')];

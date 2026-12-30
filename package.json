@@ -13,8 +13,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@fontsource-variable/nunito-sans": "^6.0.1",
-    "@fontsource-variable/outfit": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@react-router/node": "^8.5.5",
     "isbot": "^5.2.10",
     "react": "^19.3.1",
