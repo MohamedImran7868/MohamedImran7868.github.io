@@ -1,9 +1,12 @@
 import { Group, PlaneGeometry, RepeatWrapping } from 'three';
+import { logo } from '~/lib/logo';
 import { EMAIL } from '~/lib/site';
 import { canvasTexture } from '../kit/canvas';
-import { FONT } from '../kit/looks';
+import { FONT, look } from '../kit/looks';
 import { metal, print } from '../kit/materials';
 import { board, face, mesh } from '../kit/shapes';
+
+const LOGO_SCALE = 5.6;
 
 /** A band of light to slide across the metal. */
 const createShine = () => {
@@ -48,6 +51,12 @@ export const createNameCard = () => {
     pen.fillText(role, 134, 350);
     pen.fillText(scope, 134, 930);
     pen.fillText(EMAIL, 134, 1012);
+    pen.setTransform(LOGO_SCALE, 0, 0, LOGO_SCALE, width - 130 - logo.width * LOGO_SCALE, 150);
+    pen.globalAlpha = 1;
+    pen.fill(new Path2D(logo.m));
+    pen.fillStyle = look.accent.day;
+    pen.fill(new Path2D(logo.i));
+    pen.resetTransform();
     texture.needsUpdate = true;
   };
   return { object, shine, write };

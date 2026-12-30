@@ -1,5 +1,6 @@
-import { CircleGeometry, CylinderGeometry, Group, MeshBasicMaterial, PlaneGeometry, RingGeometry } from 'three';
+import { type BufferGeometry, CircleGeometry, CylinderGeometry, Group, MeshBasicMaterial, PlaneGeometry, RingGeometry } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { canvasTexture } from '../kit/canvas';
 import { FONT } from '../kit/looks';
 import { blackGlass, metal, plastic, print } from '../kit/materials';
@@ -36,7 +37,7 @@ const rowDepth = (row: number) => (row === 0 ? 0.2 : 0.325);
 /** The keys, and one sheet of print with all their labels. */
 const createKeyboard = () => {
   const keyboard = new Group();
-  const cap = plastic('#17191D', 0.5);
+  const keys: BufferGeometry[] = [];
   const scale = 3000 / DECK.width;
   const { pen, texture } = canvasTexture(3000, 1160);
   pen.fillStyle = '#E8EBEF';
@@ -49,7 +50,7 @@ const createKeyboard = () => {
     for (const [label, units] of row) {
       const width = units * UNIT - GAP;
       const middle = { x: x + (units * UNIT) / 2, z: z + depth / 2 };
-      keyboard.add(mesh(new RoundedBoxGeometry(width, 0.03, depth - GAP, 3, 0.012), cap, middle.x, 0.013, middle.z));
+      keys.push(new RoundedBoxGeometry(width, 0.03, depth - GAP, 3, 0.012).translate(middle.x, 0.013, middle.z));
       x += units * UNIT;
 
       const isWord = label.length > 2 || label === 'fn';
@@ -68,6 +69,8 @@ const createKeyboard = () => {
     }
     z += depth;
   });
+  // One shape for all keys, so they are drawn in one go.
+  keyboard.add(mesh(mergeGeometries(keys), plastic('#17191D', 0.5)));
   keyboard.add(layFlat(mesh(new PlaneGeometry(DECK.width, DECK.depth), print(texture, { opacity: 0.82 }), 0, 0.0288, DECK.middle, false)));
   return keyboard;
 };

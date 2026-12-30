@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import { Link } from 'react-router';
+import { Logo } from '~/components/Logo';
 import { type Page, pages } from '~/content/types';
 import { useCurrentPage } from '~/journey/currentPage';
 import { arrivalAt } from '~/journey/plan';
@@ -24,6 +25,7 @@ export const TopBar = () => {
   return (
     <header className={isHome ? 'top-bar over-scene' : 'top-bar'}>
       <Link to={to('/')} className="mark" aria-label={w.bar.home} onClick={jump('hello')}>
+        <Logo />
         Imran
       </Link>
       <nav aria-label={w.bar.pages}>

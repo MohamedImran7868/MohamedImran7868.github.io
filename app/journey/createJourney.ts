@@ -18,6 +18,7 @@ import { studioLight } from './scenes/setting';
 import type { SceneOptions, SceneWords } from './scenes/types';
 import { createWork } from './scenes/work';
 import { createSharpness } from './sharpness';
+import { warmUp } from './warmUp';
 import { readPoint, scrollToPoint, travel } from './travel';
 
 export type Hit = { kind: 'project'; index: number } | { kind: 'globe' } | { kind: 'next'; page: number } | { kind: 'card' };
@@ -25,6 +26,11 @@ type JourneyOptions = { words: SceneWords; isNight: boolean; isCalm: boolean; on
 
 /** The same rule as the phone layout in the styles. */
 const isTallScreen = () => window.innerWidth <= 820 || window.innerWidth <= window.innerHeight;
+
+/** How long the graphics card may take for one frame, in milliseconds. Leaves room for the page itself at 60 frames a second. */
+const FRAME_BUDGET = 11;
+/** Frames drawn after the last change, so that small movements can settle. */
+const FRAMES_TO_SETTLE = 60;
 
 /** The project pictures, cut from the top to the shape of the screen that shows them. */
 const loadShots = () =>
@@ -69,7 +75,10 @@ export const createJourney = async (canvas: HTMLCanvasElement, options: JourneyO
   const rig = createCameraRig();
   /** Films the next page, which is then shown inside the opening of the current one. */
   const nextRig = createCameraRig();
-  const nextView = new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: 4 });
+  const openingView = () => new WebGLRenderTarget(4, 4, { type: HalfFloatType, samples: 4 });
+  const nextView = openingView();
+  /** Half the size, for as long as the opening takes up less than half of the screen. */
+  const smallNextView = openingView();
   const sharpness = createSharpness();
   const view: View = { width: 1, height: 1, isTall: false };
   const pointer = { x: 0, y: 0 };
@@ -84,6 +93,11 @@ export const createJourney = async (canvas: HTMLCanvasElement, options: JourneyO
   let closeUp = 0;
   let last = 0;
   let request = 0;
+  let shownPage: Page | undefined;
+  /** What the last picture and the last opening were drawn from. */
+  let drawnFrom = '';
+  let openingFrom = '';
+  let framesLeft = FRAMES_TO_SETTLE;
 
   const resize = () => {
     view.width = window.innerWidth;
@@ -93,6 +107,8 @@ export const createJourney = async (canvas: HTMLCanvasElement, options: JourneyO
     renderer.setPixelRatio(ratio);
     renderer.setSize(view.width, view.height, false);
     nextView.setSize(Math.round(view.width * ratio), Math.round(view.height * ratio));
+    smallNextView.setSize(Math.round(nextView.width / 2), Math.round(nextView.height / 2));
+    drawnFrom = openingFrom = '';
     rig.resize(view);
     nextRig.resize(view);
   };
@@ -107,7 +123,6 @@ export const createJourney = async (canvas: HTMLCanvasElement, options: JourneyO
   };
 
   const draw = (now: number) => {
-    request = requestAnimationFrame(draw);
     const seconds = (now - last) / 1000;
     const dt = clamp(seconds, 0, 0.05);
     const time = isCalm ? 0 : now / 1000;
@@ -126,6 +141,12 @@ export const createJourney = async (canvas: HTMLCanvasElement, options: JourneyO
     const { page, part } = pageAt(point);
     const current = scenes[page];
     if (!current) return;
+    const look = [sway.x.toFixed(3), sway.y.toFixed(3), daylight.night.toFixed(3)].join();
+    const from = [look, point.toFixed(4), hovered, travel.project.index, travel.project.isOpen].join();
+    framesLeft = from === drawnFrom ? framesLeft - 1 : FRAMES_TO_SETTLE;
+    drawnFrom = from;
+    if (current.isStill && framesLeft < 0) return;
+
     const { camera } = rig;
     let through = rig.place(current, page, part, view, sway);
     current.update({ part, time, dt, camera: camera.position, hovered, isTall: view.isTall });
@@ -143,20 +164,52 @@ export const createJourney = async (canvas: HTMLCanvasElement, options: JourneyO
       next.update({ part: 0, time, dt, camera: nextRig.camera.position, hovered: null, isTall: view.isTall });
       const { size, x, y } = rig.frameOf(current.opening);
       const { uniforms } = current.opening.mesh.material;
-      uniforms.map.value = nextView.texture;
+      const target = size > 0.5 ? nextView : smallNextView;
+      uniforms.map.value = target.texture;
       uniforms.size.value = size;
       uniforms.mid.value.set(x, y);
       uniforms.view.value.set(nextView.width, nextView.height);
-      renderer.setRenderTarget(nextView);
-      renderer.render(next.scene, nextRig.camera);
-      renderer.setRenderTarget(null);
+      const nextFrom = [look, page, target.width].join();
+      if (!next.isStill || nextFrom !== openingFrom) {
+        renderer.setRenderTarget(target);
+        renderer.render(next.scene, nextRig.camera);
+        renderer.setRenderTarget(null);
+        openingFrom = nextFrom;
+      }
     }
     renderer.render(current.scene, camera);
 
     passages.show(page, part, { isHidden: isOpen || closeUp > 0.3, isStill: isCalm });
     if (bar) bar.style.transform = `scaleX(${point / TOTAL})`;
     const name = pages[through > 0.6 ? page + 1 : page];
-    if (name) options.onPage(name);
+    if (name && name !== shownPage) options.onPage(name);
+    shownPage = name;
+  };
+
+  const loop = (now: number) => {
+    request = requestAnimationFrame(loop);
+    draw(now);
+  };
+
+  /** Finds a sharpness that this graphics card can keep up with, before the visitor sees the scene. */
+  const tune = () => {
+    const gl = renderer.getContext();
+    const pixel = new Uint8Array(4);
+    const timeFrames = (count: number) => {
+      const start = performance.now();
+      for (let i = 0; i < count; i++) {
+        openingFrom = '';
+        draw(performance.now());
+        // Waits until the graphics card is done.
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      }
+      return (performance.now() - start) / count;
+    };
+    timeFrames(2);
+    while (timeFrames(4) > FRAME_BUDGET && !sharpness.isSoftest()) {
+      sharpness.soften();
+      resize();
+    }
   };
 
   const cancelGlide = () => {
@@ -166,6 +219,9 @@ export const createJourney = async (canvas: HTMLCanvasElement, options: JourneyO
   window.addEventListener('resize', resize);
   for (const type of takeOver) window.addEventListener(type, cancelGlide, { passive: true });
   resize();
+  applyNight();
+  await warmUp(renderer, scenes, rig.camera, smallNextView);
+  tune();
 
   return {
     /** Starts or stops drawing. Starting looks up the words again, as the page may have changed. */
@@ -175,7 +231,9 @@ export const createJourney = async (canvas: HTMLCanvasElement, options: JourneyO
       passages = findPassages();
       bar = document.getElementById('bar');
       last = performance.now();
-      request = requestAnimationFrame(draw);
+      shownPage = undefined;
+      drawnFrom = '';
+      request = requestAnimationFrame(loop);
     },
     setNight(next: boolean) {
       isNight = next;
@@ -211,6 +269,7 @@ export const createJourney = async (canvas: HTMLCanvasElement, options: JourneyO
       window.removeEventListener('resize', resize);
       for (const type of takeOver) window.removeEventListener(type, cancelGlide);
       nextView.dispose();
+      smallNextView.dispose();
       renderer.dispose();
     },
   };

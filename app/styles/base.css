@@ -201,6 +201,16 @@ h1:focus-visible {
   font-weight: 700;
 }
 
+.logo {
+  height: 1.05rem;
+  margin-right: 0.6rem;
+  fill: currentcolor;
+}
+
+.logo path:last-child {
+  fill: var(--accent);
+}
+
 .top-bar nav {
   display: flex;
 }

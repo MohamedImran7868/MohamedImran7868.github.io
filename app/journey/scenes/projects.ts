@@ -54,11 +54,13 @@ export const createProjects = ({ shots }: SceneOptions): PageScene => {
   phone.position.set(0, 1.5, END);
   scene.add(phone);
   const { width, height, radius } = phoneScreen;
+  let drawnPart = -1;
 
   return {
     scene,
     opening: createOpening(phone, { geometry: face(width, height, radius), width, height, at: [0, 0, front] }),
     way: phone,
+    isStill: true,
     projects: stands.map(({ device }) => device),
     dive: 0.9,
     follow: createPath((isTall) => {
@@ -76,6 +78,8 @@ export const createProjects = ({ shots }: SceneOptions): PageScene => {
     update({ part, camera, hovered, dt, isTall }) {
       // Tall screens stand further back, so everything has to arrive earlier.
       const arrival = isTall ? 18 : 13.5;
+      if (part !== drawnPart || hovered !== null) sun.shadow.needsUpdate = true;
+      drawnPart = part;
       sun.position.set(-6, 12, camera.z - 3);
       sun.target.position.set(0, 0, camera.z - 12);
       stands.forEach((stand, i) => {

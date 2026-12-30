@@ -12,7 +12,7 @@ const leaving = [0.315, 0.475, 0.635];
 export const createApproach = ({ shots, words }: SceneOptions): PageScene => {
   const [picture] = shots;
   if (!picture) throw new Error('The first project needs a picture');
-  const { scene, isDeep } = createSetting('approach', { hasShadows: true });
+  const { scene, sun, isDeep } = createSetting('approach', { hasShadows: true });
   const { layers, security, fingerprint } = createLayers(picture);
   const app = new Group();
   app.position.y = 2.4;
@@ -38,6 +38,7 @@ export const createApproach = ({ shots, words }: SceneOptions): PageScene => {
       ];
     }),
     update({ part, time }) {
+      sun.shadow.needsUpdate = true;
       const apart = smoothstep(part, 0.03, 0.19);
       const turned = 1 - smoothstep(part, 0.67, 0.81);
       app.rotation.set(

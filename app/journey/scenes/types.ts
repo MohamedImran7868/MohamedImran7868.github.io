@@ -32,6 +32,8 @@ export type PageScene = {
   follow: (part: number, position: Vector3, target: Vector3, isTall: boolean) => void;
   update: (moment: Moment) => void;
   setWords?: (words: SceneWords) => void;
+  /** Nothing on this page moves by itself, so it is only drawn again after a change. */
+  isStill?: boolean;
   /** Projects that can be opened. */
   projects?: Object3D[];
   /** The globe, which sends its payments again when clicked. */

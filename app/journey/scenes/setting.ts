@@ -94,8 +94,11 @@ export const createSetting = (page: Page, { hasShadows = false } = {}) => {
   scene.add(sky, sun, sun.target);
   if (hasShadows) {
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
-    sun.shadow.radius = 7;
+    sun.shadow.mapSize.set(1024, 1024);
+    // Each page asks for new shadows when something has moved.
+    sun.shadow.autoUpdate = false;
+    sun.shadow.needsUpdate = true;
+    sun.shadow.radius = 3.5;
     sun.shadow.bias = -0.0005;
     sun.shadow.normalBias = 0.03;
     Object.assign(sun.shadow.camera, { left: -13, right: 13, top: 12, bottom: -9, far: 45 });
